@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KalaConnect | Discover Your Art</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --cream: #fbf7ef;
+    --white: #fffdf9;
+    --maroon: #681d39;
+    --dark: #21131f;
+    --gold: #e5bd88;
+    --text: #35152f;
+    --muted: #78616c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    height: 82px;
+    background: var(--dark);
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 4px 15px #0002;
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.logo small {
+    display: block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.create-btn {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 10px 21px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.create-btn:hover {
+    background: white;
+}
+
+.menu-button {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.menu-button span {
+    width: 21px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 5px;
+}
+
+/* MENU */
+
+.menu {
+    display: none;
+    position: absolute;
+    top: 73px;
+    right: 6%;
+    width: 285px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 13px;
+    background: var(--white);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #0003;
+}
+
+.menu.active {
+    display: block;
+}
+
+.menu a,
+.menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 13px;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    color: var(--dark);
+    text-align: left;
+    font: 13px 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+.menu a:hover,
+.menu button:hover {
+    background: #f3e7d7;
+    color: var(--maroon);
+}
+
+.menu-heading {
+    color: var(--maroon);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 11px 13px 4px;
+}
+
+.menu-divider {
+    height: 1px;
+    background: #e8d8c0;
+    margin: 7px 0;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 550px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background:
+        radial-gradient(circle at 85% 20%, #ead4ae 0, transparent 32%),
+        linear-gradient(120deg, #f9eddb, #f2dfc5);
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.eyebrow {
+    color: var(--maroon);
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    color: var(--maroon);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5.5vw, 66px);
+    line-height: 1.08;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #a16c3b;
+}
+
+.hero p {
+    color: #5c4850;
+    font-size: 15px;
+    margin-bottom: 27px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.primary-btn {
+    color: white;
+    background: var(--maroon);
+}
+
+.secondary-btn {
+    color: var(--maroon);
+    border: 1px solid var(--maroon);
+}
+
+.primary-btn:hover {
+    background: var(--dark);
+}
+
+.secondary-btn:hover {
+    background: var(--maroon);
+    color: white;
+}
+
+.hero-image img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid white;
+    outline: 2px solid var(--gold);
+    box-shadow: 0 12px 35px #0002;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 70px 7%;
+    text-align: center;
+}
+
+.section-label {
+    color: #a87843;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    color: var(--maroon);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4vw, 47px);
+    line-height: 1.2;
+    margin: 8px 0;
+}
+
+.section-description {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.ornament {
+    color: #bd8a4d;
+    margin: 12px 0;
+}
+
+/* ART CARDS */
+
+.art-section {
+    background: var(--cream);
+}
+
+.art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.art-card {
+    background: var(--white);
+    border: 1px solid #dfc18e;
+    border-radius: 15px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+
+.art-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px #0002;
+}
+
+.art-image {
+    width: 100%;
+    height: 235px;
+    background: #f5ead7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.art-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.art-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    color: var(--maroon);
+    margin: 14px 0 7px;
+}
+
+.art-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.art-link {
+    display: inline-block;
+    align-self: center;
+    background: var(--maroon);
+    color: white;
+    padding: 10px 23px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: #f0e2ce;
+}
+
+.about-inner {
+    max-width: 900px;
+    margin: auto;
+}
+
+.about-inner p {
+    font-size: 14px;
+    line-height: 2;
+    color: #59464d;
+}
+
+/* MODULE CARDS */
+
+.modules-section {
+    background: var(--white);
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1250px;
+    margin: 35px auto 0;
+}
+
+.module-card {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid #e5d0ac;
+    border-radius: 12px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px #0001;
+}
+
+.module-card h3 {
+    color: var(--maroon);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+.module-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.module-card a {
+    color: #8c522e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* DASHBOARD SECTION */
+
+.dashboard-section {
+    background: #f5ebdd;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+    max-width: 1200px;
+    margin: 35px auto 0;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+    padding: 28px 22px;
+    text-align: left;
+}
+
+.dashboard-card h3 {
+    color: var(--maroon);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    color: white;
+    background: var(--maroon);
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.dashboard-card a:hover {
+    background: var(--dark);
+}
+
+/* JOIN */
+
+.join-section {
+    text-align: center;
+    padding: 70px 20px;
+    color: white;
+    background: var(--dark);
+    border-top: 3px solid var(--gold);
+}
+
+.join-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 42px;
+}
+
+.join-section p {
+    margin: 12px 0 24px;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #1b1019;
+    color: #f6e8d6;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid var(--gold);
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--gold);
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px;
+}
+
+.footer-links a {
+    color: white;
+    font-size: 12px;
+}
+
+footer p {
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .hero-image img {
+        width: 270px;
+        height: 270px;
+    }
+
+    .module-grid,
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        height: 72px;
+        padding: 0 4%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .logo small {
+        font-size: 7px;
+    }
+
+    .create-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .menu {
+        top: 65px;
+        right: 4%;
+        width: 270px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        width: 225px;
+        height: 225px;
+    }
+
+    .art-grid,
+    .module-grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        KalaConnect
+        <small>ART • CULTURE • CREATIVITY</small>
+    </a>
+
+    <div class="header-actions">
+
+        <a href="register.html" class="create-btn" id="createAccount">
+            Create Account
+        </a>
+
+        <button class="menu-button" id="menuButton"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="mainMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+    <!-- ALL WEBSITE NAVIGATION -->
+
+    <nav class="menu" id="mainMenu">
+
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="classes.html">Explore Classes</a>
+        <a href="instructor.html">Our Instructors</a>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-heading">Student Dashboard</div>
+
+        <a href="student-dashboard.html" data-role="student">Student Dashboard</a>
+        <a href="classes.html" data-role="student">My Classes</a>
+        <a href="student-assignments.html" data-role="student">My Assignments</a>
+        <a href="attendance.html" data-role="student">Attendance</a>
+        <a href="event-booking.html" data-role="student">Event Booking</a>
+        <a href="profile.html" data-role="student">My Profile</a>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-heading">Instructor Dashboard</div>
+
+        <a href="instructor.html" data-role="instructor">Instructor Dashboard</a>
+        <a href="classes.html" data-role="instructor">My Classes</a>
+        <a href="assignment.html" data-role="instructor">Create Assignment</a>
+        <a href="instructor-submissions.html" data-role="instructor">Review Assignments</a>
+        <a href="attendance.html" data-role="instructor">Manage Attendance</a>
+        <a href="instructor-events.html" data-role="instructor">Manage Events</a>
+        <a href="profile.html" data-role="instructor">My Profile</a>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-heading">Admin Dashboard</div>
+
+        <a href="admin.html" data-role="admin">Admin Dashboard</a>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-heading">Account</div>
+
+        <a href="login.html" id="loginLink">Login</a>
+        <a href="register.html" id="registerLink">Register</a>
+        <button id="logoutButton" style="display:none;">Logout</button>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">WELCOME TO KALACONNECT</div>
+
+        <h1>
+            Discover Your Art.
+            <span>Connect Through Kala.</span>
+        </h1>
+
+        <p>
+            Explore the beauty of Bharatanatyam, Craft and Singing.
+            Learn from talented instructors, express your creativity
+            and celebrate Indian art and culture.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="classes.html" class="primary-btn">Explore Classes</a>
+            <a href="about.html" class="secondary-btn">Discover Our Story</a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="Kalaconnect.png" alt="KalaConnect traditional arts">
+    </div>
+
+</section>
+
+
+<!-- ART CATEGORIES -->
+
+<section class="section art-section" id="art">
+
+    <div class="section-label">LEARN • CREATE • CELEBRATE</div>
+    <h2 class="section-title">Explore Our Art Forms</h2>
+    <div class="ornament">✦ ───── ✦</div>
+
+    <p class="section-description">
+        Discover your passion and begin your creative journey.
+    </p>
+
+    <div class="art-grid">
+
+        <div class="art-card">
+            <div class="art-image">
+                <img src="dance.png" alt="Bharatanatyam">
+            </div>
+            <h3>Bharatanatyam</h3>
+            <p>Experience the grace of Indian classical dance through rhythm, expressions and traditional movements.</p>
+            <a href="classes.html?class=Bharatanatyam" class="art-link">Explore Class</a>
+        </div>
+
+        <div class="art-card">
+            <div class="art-image">
+                <img src="craft.png" alt="Craft">
+            </div>
+            <h3>Craft</h3>
+            <p>Discover handmade creations and develop your imagination through beautiful art and craft.</p>
+            <a href="classes.html?class=Craft" class="art-link">Explore Class</a>
+        </div>
+
+        <div class="art-card">
+            <div class="art-image">
+                <img src="singing.png" alt="Singing">
+            </div>
+            <h3>Singing</h3>
+            <p>Explore music, improve your voice and enjoy the beauty of melody and rhythm.</p>
+            <a href="classes.html?class=Singing" class="art-link">Explore Class</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+
+    <div class="about-inner">
+
+        <div class="section-label">OUR STORY</div>
+        <h2 class="section-title">Art Brings Us Together</h2>
+        <div class="ornament">✦ ───── ✦</div>
+
+        <p>
+            KalaConnect is a web-based platform that connects students
+            and instructors through art and creativity. Students can
+            explore Bharatanatyam, Craft and Singing classes, register
+            for learning activities, submit assignments, receive
+            instructor reviews, check attendance and participate
+            in cultural events. Our goal is to bring traditional
+            art learning and technology together.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ALL MODULES -->
+
+<section class="section modules-section" id="modules">
+
+    <div class="section-label">YOUR LEARNING SPACE</div>
+    <h2 class="section-title">All Modules in One Place</h2>
+    <div class="ornament">✦ ───── ✦</div>
+
+    <p class="section-description">
+        Easily access the different features of KalaConnect.
+    </p>
+
+    <div class="module-grid">
+
+        <div class="module-card">
+            <h3>Student Dashboard</h3>
+            <p>Access your classes, assignments and learning activities.</p>
+            <a href="student-dashboard.html">Open Dashboard →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>Classes</h3>
+            <p>Explore the three art forms and their class schedules.</p>
+            <a href="classes.html">Explore Classes →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>Instructors</h3>
+            <p>Discover instructor profiles and their experience.</p>
+            <a href="instructor.html">Meet Instructors →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>My Assignments</h3>
+            <p>View and submit your completed assignments.</p>
+            <a href="student-assignments.html">View Assignments →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>Create Assignment</h3>
+            <p>Instructors can create assignments for their students.</p>
+            <a href="assignment.html">Create Assignment →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>Assignment Review</h3>
+            <p>Review submitted work and provide ratings and comments.</p>
+            <a href="instructor-submissions.html">Review Work →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>Attendance</h3>
+            <p>View and manage class attendance records.</p>
+            <a href="attendance.html">Open Attendance →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>Event Booking</h3>
+            <p>Explore and register for cultural programmes.</p>
+            <a href="event-booking.html">Explore Events →</a>
+        </div>
+
+        <!-- INSTRUCTOR EVENTS ADDED -->
+
+        <div class="module-card">
+            <h3>Instructor Events</h3>
+            <p>Create and manage cultural events and view student registrations.</p>
+            <a href="instructor-events.html">Manage Events →</a>
+        </div>
+
+        <div class="module-card">
+            <h3>My Profile</h3>
+            <p>View and manage your account information.</p>
+            <a href="profile.html">Open Profile →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD SHORTCUTS -->
+
+<section class="section dashboard-section">
+
+    <div class="section-label">YOUR ACCOUNT</div>
+    <h2 class="section-title">Choose Your Dashboard</h2>
+    <div class="ornament">✦ ───── ✦</div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <h3>Student Dashboard</h3>
+            <p>Manage your classes, attendance, assignments and events.</p>
+            <a href="student-dashboard.html">Go to Student Dashboard</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Instructor Dashboard</h3>
+            <p>Manage classes, assignments, student submissions and attendance.</p>
+            <a href="instructor.html">Go to Instructor Dashboard</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Admin Dashboard</h3>
+            <p>Manage the platform and instructor approval activities.</p>
+            <a href="admin.html">Go to Admin Dashboard</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JOIN SECTION -->
+
+<section class="join-section">
+
+    <div class="section-label" style="color:#e5bd88;">
+        YOUR CREATIVE JOURNEY STARTS HERE
+    </div>
+
+    <h2>Let Your Talent Shine</h2>
+
+    <p>Join KalaConnect and discover the artist within you.</p>
+
+    <a href="register.html" class="create-btn">Create Your Account</a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">KalaConnect</div>
+
+    <p>Discover Your Art. Connect Through Kala.</p>
+
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="classes.html">Classes</a>
+        <a href="instructor.html">Instructors</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </div>
+
+    <p>© 2026 KalaConnect. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+// ======================================
+// HAMBURGER MENU
+// ======================================
+
+const menuButton = document.getElementById("menuButton");
+const mainMenu = document.getElementById("mainMenu");
+
+menuButton.addEventListener("click", function() {
+
+    const opened = mainMenu.classList.toggle("active");
+
+    menuButton.setAttribute("aria-expanded", opened);
+
+});
+
+// Close menu after clicking a link
+
+mainMenu.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", function() {
+        mainMenu.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+    });
+
+});
+
+// Close menu outside
+
+document.addEventListener("click", function(event) {
+
+    if (!mainMenu.contains(event.target) &&
+        !menuButton.contains(event.target)) {
+
+        mainMenu.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+
+// ======================================
+// LOGIN AND ROLE DETECTION
+// ======================================
+
+const token = localStorage.getItem("kalaConnectToken");
+const email = localStorage.getItem("kalaConnectLoggedIn");
+
+const savedRole = localStorage.getItem("kalaConnectRole");
+
+const createAccount = document.getElementById("createAccount");
+const loginLink = document.getElementById("loginLink");
+const registerLink = document.getElementById("registerLink");
+const logoutButton = document.getElementById("logoutButton");
+
+let role = savedRole || "";
+
+// Read role from JWT when available
+
+if (token) {
+
+    try {
+
+        const parts = token.split(".");
+
+        if (parts.length === 3) {
+
+            let encoded = parts[1]
+                .replace(/-/g, "+")
+                .replace(/_/g, "/");
+
+            while (encoded.length % 4) {
+                encoded += "=";
+            }
+
+            const payload = JSON.parse(atob(encoded));
+
+            role = payload.role || payload.user?.role || role;
+
+        }
+
+    } catch (error) {
+
+        console.error("Could not read login token:", error);
+
+    }
+
+}
+
+// Hide every role-specific menu item initially
+
+document.querySelectorAll("[data-role]").forEach(link => {
+    link.style.display = "none";
+});
+
+// Show only the logged-in user's links
+
+if (email && token) {
+
+    createAccount.style.display = "none";
+    loginLink.style.display = "none";
+    registerLink.style.display = "none";
+    logoutButton.style.display = "block";
+
+    document.querySelectorAll('[data-role="' + role + '"]')
+        .forEach(link => {
+            link.style.display = "block";
+        });
+
+} else {
+
+    createAccount.style.display = "inline-block";
+    loginLink.style.display = "block";
+    registerLink.style.display = "block";
+    logoutButton.style.display = "none";
+
+}
+
+// ======================================
+// LOGOUT
+// ======================================
+
+logoutButton.addEventListener("click", function() {
+
+    const confirmed = confirm("Are you sure you want to logout?");
+
+    if (!confirmed) return;
+
+    localStorage.removeItem("kalaConnectLoggedIn");
+    localStorage.removeItem("kalaConnectToken");
+    localStorage.removeItem("kalaConnectRole");
+    localStorage.removeItem("kalaConnectName");
+
+    window.location.href = "login.html";
+
+});
+
+</script>
+
+</body>
+</html>

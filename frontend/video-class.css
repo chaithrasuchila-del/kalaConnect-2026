@@ -1,0 +1,264 @@
+/* KalaConnect Live Class Page */
+
+.video-page {
+  margin: 0;
+  min-height: 100vh;
+  background: #fbf7ef;
+  color: #35152f;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.video-page * {
+  box-sizing: border-box;
+}
+
+.video-navbar {
+  background: #21131f;
+  color: white;
+  min-height: 80px;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.video-logo {
+  color: #e5bd88;
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.video-navbar nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.video-navbar nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.video-navbar nav a:hover {
+  color: #e5bd88;
+}
+
+.video-container {
+  width: min(1150px, 92%);
+  margin: 40px auto;
+}
+
+.video-heading {
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: #741b43;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.video-heading h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 12px 0;
+}
+
+.video-heading p:last-child {
+  color: #705d6b;
+}
+
+.meeting-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.main-video,
+.meeting-sidebar {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 28px rgba(53, 21, 47, 0.09);
+}
+
+.video-placeholder {
+  min-height: 340px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #35152f, #21131f);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.teacher-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #741b43;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.video-placeholder h2 {
+  margin-bottom: 4px;
+}
+
+.video-placeholder p {
+  color: #eee2e9;
+}
+
+.live-label {
+  color: #e5bd88;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+.camera-preview {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  border-radius: 14px;
+  background: #21131f;
+  object-fit: cover;
+}
+
+.camera-preview[hidden] {
+  display: none;
+}
+
+.video-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.control-btn,
+.leave-btn,
+.meeting-button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.control-btn {
+  background: #f3e8ef;
+  color: #741b43;
+}
+
+.control-btn:hover {
+  background: #ead5e1;
+}
+
+.leave-btn {
+  background: #a52a45;
+  color: white;
+}
+
+.leave-btn:hover {
+  background: #861d36;
+}
+
+.meeting-sidebar h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+.meeting-sidebar p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.meeting-note {
+  background: #fbf3e7;
+  border-left: 4px solid #d5aa73;
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin: 22px 0;
+}
+
+.meeting-note h3 {
+  margin-top: 0;
+}
+
+.meeting-note p {
+  margin-bottom: 0;
+}
+
+.meeting-button {
+  width: 100%;
+  background: #741b43;
+  color: white;
+  font-size: 15px;
+}
+
+.meeting-button:hover {
+  background: #541332;
+}
+
+.back-link {
+  display: inline-block;
+  color: #741b43;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 22px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.message {
+  color: #741b43;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.video-footer {
+  background: #21131f;
+  color: white;
+  text-align: center;
+  padding: 24px 12px;
+  margin-top: 40px;
+}
+
+@media (max-width: 760px) {
+  .video-navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .video-navbar nav {
+    gap: 16px;
+  }
+
+  .meeting-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .video-placeholder {
+    min-height: 260px;
+  }
+
+  .video-controls {
+    flex-direction: column;
+  }
+
+  .video-controls button {
+    width: 100%;
+  }
+}

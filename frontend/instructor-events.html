@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Events | KalaConnect</title>
+
+    <script>
+        function checkLogin() {
+            const email = localStorage.getItem("kalaConnectLoggedIn");
+            const token = localStorage.getItem("kalaConnectToken");
+
+            if (!email || !token) {
+                window.location.replace("login.html");
+            }
+        }
+
+        checkLogin();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #fbf7ef;
+            color: #35152f;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #21131f;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e5bd88;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #e5bd88;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-card,
+        .events-card {
+            background: white;
+            padding: 28px;
+            border-radius: 13px;
+            box-shadow: 0 5px 18px rgba(53, 21, 47, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-card h2,
+        .events-card h2 {
+            color: #741b43;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d7c6d1;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #e5bd88;
+            border-color: #741b43;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            background: #741b43;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #541332;
+        }
+
+        .event-item {
+            background: #fbf7ef;
+            border-left: 4px solid #e5bd88;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .event-item h3 {
+            color: #741b43;
+        }
+
+        .student-list {
+            margin-top: 15px;
+            padding: 12px;
+            background: white;
+            border-radius: 7px;
+        }
+
+        .student-list p {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            background: #21131f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">🎭 KalaConnect</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="classes.html">Classes</a>
+        <a href="instructor.html">Instructor</a>
+        <a href="event-booking.html">Student Events</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>Manage Events</h1>
+        <p>Create cultural events and manage student registrations.</p>
+    </section>
+
+    <!-- ADD EVENT FORM -->
+
+    <section class="form-card">
+
+        <h2>Add New Event</h2>
+
+        <form id="eventForm">
+
+            <label for="title">Event Name</label>
+            <input
+                type="text"
+                id="title"
+                placeholder="Example: Bharatanatyam Annual Performance"
+                required
+            >
+
+            <label for="description">Event Description</label>
+            <textarea
+                id="description"
+                placeholder="Enter event details"
+                required
+            ></textarea>
+
+            <label for="date">Event Date</label>
+            <input
+                type="date"
+                id="date"
+                required
+            >
+
+            <label for="time">Event Time</label>
+            <input
+                type="time"
+                id="time"
+                required
+            >
+
+            <label for="venue">Event Venue</label>
+            <input
+                type="text"
+                id="venue"
+                placeholder="Enter event venue"
+                required
+            >
+
+            <label for="totalSeats">Total Available Seats</label>
+            <input
+                type="number"
+                id="totalSeats"
+                min="1"
+                placeholder="Example: 100"
+                required
+            >
+
+            <button type="submit" class="submit-btn" id="submitButton">
+                Add Event
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- INSTRUCTOR EVENTS -->
+
+    <section class="events-card">
+
+        <h2>My Events and Student Bookings</h2>
+
+        <div id="myEvents">
+            Loading events...
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 KalaConnect | Learn, Create, Connect.
+</footer>
+
+<script>
+
+    const API = "http://localhost:5000/api/events";
+
+    const token = localStorage.getItem("kalaConnectToken");
+
+    // Set minimum date to today
+
+    const today = new Date();
+
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    document.getElementById("date").min = localToday;
+
+    // =====================================
+    // LOGOUT
+    // =====================================
+
+    function logout() {
+
+        if (!confirm("Are you sure you want to logout?")) {
+            return;
+        }
+
+        localStorage.removeItem("kalaConnectLoggedIn");
+        localStorage.removeItem("kalaConnectToken");
+
+        window.location.replace("login.html");
+
+    }
+
+    // =====================================
+    // ADD NEW EVENT
+    // =====================================
+
+    document.getElementById("eventForm").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const submitButton =
+                document.getElementById("submitButton");
+
+            const eventDetails = {
+
+                title: document.getElementById("title").value.trim(),
+
+                description:
+                    document.getElementById("description").value.trim(),
+
+                date: document.getElementById("date").value,
+
+                time: document.getElementById("time").value,
+
+                venue: document.getElementById("venue").value.trim(),
+
+                totalSeats:
+                    Number(document.getElementById("totalSeats").value)
+
+            };
+
+            if (eventDetails.date < localToday) {
+                alert("Please select today or a future date.");
+                return;
+            }
+
+            if (
+                !Number.isInteger(eventDetails.totalSeats) ||
+                eventDetails.totalSeats < 1
+            ) {
+                alert("Please enter a valid number of seats.");
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Adding Event...";
+
+            try {
+
+                const response = await fetch(
+                    `${API}/create`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: "Bearer " + token
+                        },
+                        body: JSON.stringify(eventDetails)
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.message || "Unable to add event.");
+                    return;
+                }
+
+                alert("Event added successfully!");
+
+                document.getElementById("eventForm").reset();
+
+                await loadMyEvents();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Unable to connect to the server.");
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Add Event";
+
+            }
+
+        }
+    );
+
+    // =====================================
+    // LOAD INSTRUCTOR EVENTS
+    // =====================================
+
+    async function loadMyEvents() {
+
+        const output = document.getElementById("myEvents");
+
+        try {
+
+            const response = await fetch(
+                `${API}/my-events`,
+                {
+                    headers: {
+                        Authorization: "Bearer " + token
+                    }
+                }
+            );
+
+            const events = await response.json();
+
+            if (!response.ok) {
+                throw new Error(events.message || "Unable to load events");
+            }
+
+            output.innerHTML = "";
+
+            if (!events.length) {
+
+                output.textContent =
+                    "You have not added any events yet.";
+
+                return;
+            }
+
+            events.forEach(event => {
+
+                const card = document.createElement("div");
+
+                card.className = "event-item";
+
+                const title = document.createElement("h3");
+                title.textContent = event.title;
+
+                const description = document.createElement("p");
+                description.textContent = event.description;
+
+                const date = document.createElement("p");
+                date.textContent =
+                    "Date: " +
+                    new Date(event.date).toLocaleDateString("en-IN");
+
+                const time = document.createElement("p");
+                time.textContent = "Time: " + event.time;
+
+                const venue = document.createElement("p");
+                venue.textContent = "Venue: " + event.venue;
+
+                const seats = document.createElement("p");
+                seats.textContent =
+                    "Bookings: " + event.bookings.length +
+                    " | Available seats: " + event.availableSeats;
+
+                const studentHeading = document.createElement("h4");
+                studentHeading.textContent = "Registered Students";
+
+                const studentList = document.createElement("div");
+                studentList.className = "student-list";
+
+                if (!event.bookings.length) {
+
+                    studentList.textContent =
+                        "No students have booked this event yet.";
+
+                } else {
+
+                    event.bookings.forEach((student, index) => {
+
+                        const studentInfo = document.createElement("p");
+
+                        studentInfo.textContent =
+                            (index + 1) + ". " +
+                            student.name + " (" + student.email + ")";
+
+                        studentList.appendChild(studentInfo);
+
+                    });
+
+                }
+
+                card.append(
+                    title,
+                    description,
+                    date,
+                    time,
+                    venue,
+                    seats,
+                    studentHeading,
+                    studentList
+                );
+
+                output.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            output.textContent =
+                error.message || "Unable to load instructor events.";
+
+        }
+
+    }
+
+    loadMyEvents();
+
+</script>
+
+</body>
+</html>

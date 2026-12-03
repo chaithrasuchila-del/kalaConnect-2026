@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Submissions | KalaConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fbf7ef;
+            color: #35152f;
+        }
+
+        header {
+            background: #21131f;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            color: #e5bd88;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+            color: #705b6b;
+        }
+
+        .submission-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .submission-card h3 {
+            margin-bottom: 15px;
+            color: #35152f;
+        }
+
+        .details {
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .file-link {
+            display: inline-block;
+            margin: 10px 0 18px;
+            color: #7b3c70;
+            font-weight: bold;
+        }
+
+        .review-section {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 7px;
+            font-weight: bold;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8c9d4;
+            border-radius: 7px;
+            font-size: 15px;
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            background: #35152f;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #63345a;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #7b3c70;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .submission-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎭 KalaConnect</h2>
+    <a href="instructor.html">← Back to Instructor Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>Student Assignment Submissions</h1>
+    <p class="intro">
+        View student work, give ratings and provide feedback.
+    </p>
+
+    <div id="submissionsList">
+        Loading submissions...
+    </div>
+
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+const token = localStorage.getItem("kalaConnectToken");
+const loggedInEmail = localStorage.getItem("kalaConnectLoggedIn");
+
+if (!token || !loggedInEmail) {
+    alert("Please login first.");
+    window.location.href = "login.html";
+}
+
+// LOAD STUDENT SUBMISSIONS
+async function loadSubmissions() {
+
+    const container = document.getElementById("submissionsList");
+
+    try {
+
+        const response = await fetch(`${API}/submissions/instructor`, {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load submissions.");
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+            container.innerHTML = `
+                <div class="empty">
+                    <h3>No submissions yet</h3>
+                    <p>Student submissions will appear here.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = data.map(item => {
+
+            const studentName = item.student?.name || "Unknown student";
+            const studentEmail = item.student?.email || "Not available";
+            const assignmentTitle = item.assignment?.title || "Assignment";
+            const className = item.assignment?.className || "Not available";
+            const fileName = item.originalFileName || "Submitted file";
+
+            const fileUrl = item.fileUrl
+                ? "http://localhost:5000" + item.fileUrl
+                : "#";
+
+            const reviewed = item.status === "Reviewed";
+
+            return `
+                <div class="submission-card">
+
+                    <h3>${escapeHTML(assignmentTitle)}</h3>
+
+                    <div class="details">
+                        <p><strong>Student:</strong> ${escapeHTML(studentName)}</p>
+                        <p><strong>Email:</strong> ${escapeHTML(studentEmail)}</p>
+                        <p><strong>Class:</strong> ${escapeHTML(className)}</p>
+                        <p><strong>Submitted:</strong>
+                            ${new Date(item.submittedAt).toLocaleString()}
+                        </p>
+                        <p><strong>Status:</strong>
+                            <span class="status">${reviewed ? "Reviewed" : "Submitted"}</span>
+                        </p>
+                    </div>
+
+                    <a class="file-link"
+                       href="${escapeHTML(fileUrl)}"
+                       target="_blank"
+                       rel="noopener">
+                       View / Download: ${escapeHTML(fileName)}
+                    </a>
+
+                    <div class="review-section">
+
+                        <h4>Give Rating and Comment</h4>
+
+                        <label>Rating (1 to 5 stars)</label>
+
+                        <select id="rating-${item._id}">
+                            <option value="">Select Rating</option>
+                            <option value="5" ${item.rating === 5 ? "selected" : ""}>⭐⭐⭐⭐⭐ - Excellent</option>
+                            <option value="4" ${item.rating === 4 ? "selected" : ""}>⭐⭐⭐⭐ - Very Good</option>
+                            <option value="3" ${item.rating === 3 ? "selected" : ""}>⭐⭐⭐ - Good</option>
+                            <option value="2" ${item.rating === 2 ? "selected" : ""}>⭐⭐ - Needs Improvement</option>
+                            <option value="1" ${item.rating === 1 ? "selected" : ""}>⭐ - Poor</option>
+                        </select>
+
+                        <label>Instructor Comment</label>
+
+                        <textarea
+                            id="comment-${item._id}"
+                            placeholder="Write feedback for the student..."
+                        >${escapeHTML(item.comment || "")}</textarea>
+
+                        <button onclick="saveReview('${item._id}')">
+                            Save Rating and Comment
+                        </button>
+
+                    </div>
+                </div>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        container.innerHTML = `
+            <div class="empty">
+                ${escapeHTML(error.message)}
+            </div>
+        `;
+
+    }
+}
+
+// SAVE INSTRUCTOR REVIEW
+async function saveReview(id) {
+
+    const rating = Number(
+        document.getElementById("rating-" + id).value
+    );
+
+    const comment = document.getElementById("comment-" + id).value.trim();
+
+    if (!rating || rating < 1 || rating > 5) {
+        alert("Please select a rating.");
+        return;
+    }
+
+    if (!comment) {
+        alert("Please enter a comment.");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API}/submissions/review/${id}`, {
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+
+            body: JSON.stringify({
+                rating,
+                comment
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to save review.");
+        }
+
+        alert("Rating and comment saved successfully!");
+
+        loadSubmissions();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// DISPLAY TEXT SAFELY
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+loadSubmissions();
+</script>
+
+</body>
+</html>

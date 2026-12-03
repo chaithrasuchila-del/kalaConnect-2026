@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments | KalaConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fbf7ef;
+            color: #35152f;
+        }
+
+        header {
+            background: #21131f;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            color: #e5bd88;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        nav a:hover {
+            color: #e5bd88;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            margin-bottom: 10px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: #35152f;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 22px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #57334f;
+        }
+
+        #message {
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .assignments {
+            margin-top: 35px;
+        }
+
+        .assignment-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        .assignment-card h3 {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #21131f;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎭 KalaConnect</h2>
+
+    <nav>
+        <a href="classes.html">Classes</a>
+        <a href="instructor.html">Instructor</a>
+        <a href="profile.html">Profile</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Assignment Management</h1>
+        <p>Create and publish assignments for your students.</p>
+    </div>
+
+    <div class="form-box">
+
+        <form id="assignmentForm">
+
+            <label for="title">Assignment Title</label>
+            <input
+                type="text"
+                id="title"
+                placeholder="Enter assignment title"
+                required
+            >
+
+            <label for="className">Select Class</label>
+            <select id="className" required>
+                <option value="">Loading your classes...</option>
+            </select>
+
+            <label for="description">Assignment Description</label>
+            <textarea
+                id="description"
+                placeholder="Enter assignment instructions"
+                required
+            ></textarea>
+
+            <label for="dueDate">Submission Deadline</label>
+            <input type="date" id="dueDate" required>
+
+            <button type="submit">Publish Assignment</button>
+
+            <p id="message"></p>
+
+        </form>
+    </div>
+
+    <div class="assignments">
+        <h2>My Published Assignments</h2>
+        <div id="assignmentList">
+            Loading assignments...
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 KalaConnect | Discover Your Art. Connect Through Kala.</p>
+</footer>
+
+<script>
+const API_URL = "http://localhost:5000/api";
+
+const token = localStorage.getItem("kalaConnectToken");
+const email = localStorage.getItem("kalaConnectLoggedIn");
+
+if (!token || !email) {
+    alert("Please login first.");
+    window.location.replace("login.html");
+}
+
+const classSelect = document.getElementById("className");
+const assignmentForm = document.getElementById("assignmentForm");
+const message = document.getElementById("message");
+const assignmentList = document.getElementById("assignmentList");
+
+// Load instructor's classes
+async function loadClasses() {
+    try {
+        const response = await fetch(`${API_URL}/classes/my-classes`, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const classes = await response.json();
+
+        if (!response.ok) {
+            throw new Error(classes.message || "Unable to load classes.");
+        }
+
+        classSelect.innerHTML = '<option value="">Select a class</option>';
+
+        if (classes.length === 0) {
+            classSelect.innerHTML = '<option value="">No classes found</option>';
+            return;
+        }
+
+        classes.forEach(classItem => {
+            const option = document.createElement("option");
+            option.value = classItem.name;
+            option.textContent = classItem.name;
+            classSelect.appendChild(option);
+        });
+
+    } catch (error) {
+        classSelect.innerHTML = '<option value="">Unable to load classes</option>';
+        message.textContent = error.message;
+        message.style.color = "red";
+    }
+}
+
+// Publish assignment
+assignmentForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const assignmentData = {
+        title: document.getElementById("title").value.trim(),
+        className: classSelect.value,
+        description: document.getElementById("description").value.trim(),
+        dueDate: document.getElementById("dueDate").value
+    };
+
+    try {
+        const response = await fetch(`${API_URL}/assignments/add`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(assignmentData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to publish assignment.");
+        }
+
+        message.textContent = "Assignment published successfully!";
+        message.style.color = "green";
+
+        assignmentForm.reset();
+
+        await loadAssignments();
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.style.color = "red";
+    }
+});
+
+// Load instructor's assignments
+async function loadAssignments() {
+    try {
+        const response = await fetch(`${API_URL}/assignments/my-assignments`, {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const assignments = await response.json();
+
+        if (!response.ok) {
+            throw new Error(assignments.message || "Unable to load assignments.");
+        }
+
+        assignmentList.innerHTML = "";
+
+        if (assignments.length === 0) {
+            assignmentList.textContent = "No assignments published yet.";
+            return;
+        }
+
+        assignments.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "assignment-card";
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            const classInfo = document.createElement("p");
+            classInfo.textContent = "Class: " + item.className;
+
+            const description = document.createElement("p");
+            description.textContent = item.description;
+
+            const deadline = document.createElement("p");
+            deadline.textContent = "Due date: " +
+                new Date(item.dueDate).toLocaleDateString();
+
+            card.append(title, classInfo, description, deadline);
+            assignmentList.appendChild(card);
+        });
+
+    } catch (error) {
+        assignmentList.textContent = error.message;
+    }
+}
+
+loadClasses();
+loadAssignments();
+</script>
+
+</body>
+</html>

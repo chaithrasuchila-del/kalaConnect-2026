@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Instructor - KalaConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eee8fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .contact-card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 18px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(60, 30, 90, 0.12);
+        }
+
+        h2 {
+            color: #70449b;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #d8c6ed;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #8652a8;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-card">
+        <h2>Contact Instructor</h2>
+
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Write your message..." required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</body>
+</html>

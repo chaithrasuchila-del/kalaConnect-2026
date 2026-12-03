@@ -1,0 +1,984 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Instructors | KalaConnect</title>
+
+<script>
+function checkLogin() {
+    const email = localStorage.getItem("kalaConnectLoggedIn");
+    const token = localStorage.getItem("kalaConnectToken");
+
+    if (!email || !token) {
+        window.location.replace("login.html");
+    }
+}
+checkLogin();
+window.addEventListener("pageshow", checkLogin);
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f2eaf5;
+    color: #35152f;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    background: #21131f;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: #e5bd88;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #e5bd88;
+}
+
+.logout-btn {
+    background: #e5bd88;
+    color: #21131f;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 55px;
+    background: linear-gradient(135deg, #f2eaf5, #e8d8ed, #f5eaf2);
+}
+
+.tag {
+    color: #875078;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    color: #35152f;
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #765d73;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.instructors {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px 85px;
+}
+
+.instructor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 340px));
+    justify-content: center;
+    gap: 30px;
+}
+
+.instructor-card {
+    background: #fffaff;
+    border: 1px solid #e1cce5;
+    border-radius: 22px;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(53,21,47,0.10);
+    overflow-wrap: anywhere;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #ead9ef;
+    border: 3px solid #c38eaf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    margin: 0 auto 20px;
+}
+
+.instructor-card h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.category {
+    display: inline-block;
+    background: #ead9ef;
+    color: #713b68;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.instructor-card p {
+    color: #715c70;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 8px 0;
+}
+
+.bio {
+    margin: 18px 0 !important;
+}
+
+.meeting-section {
+    background: #f2eaf5;
+    border: 1px solid #dfc8e5;
+    border-radius: 15px;
+    padding: 18px;
+    margin-top: 22px;
+    text-align: left;
+}
+
+.meeting-section h3 {
+    font-size: 16px;
+    margin: 12px 0;
+}
+
+.meeting-section label {
+    display: block;
+    font-size: 13px;
+    margin: 12px 0 7px;
+    font-weight: bold;
+}
+
+.meeting-section input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #c9a9ce;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.meeting-section button {
+    width: 100%;
+    padding: 11px;
+    background: #713b68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.meeting-section button:hover {
+    background: #35152f;
+}
+
+.meeting-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.student-count {
+    background: #fffaff;
+    border: 1px solid #c9a9ce;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.student-count h4 {
+    color: #713b68;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.count-number {
+    color: #35152f;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.count-label {
+    color: #765d73;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.meeting-status {
+    font-size: 13px;
+    margin-top: 10px;
+    text-align: center;
+    min-height: 18px;
+}
+
+.fee-display {
+    background: #f8eff8;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 12px !important;
+    font-weight: bold;
+}
+
+.footer {
+    background: #21131f;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.footer h3 {
+    color: #e5bd88;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media(max-width: 768px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .instructor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">🎭 KalaConnect</div>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="classes.html">Classes</a>
+        <a href="profile.html">My Profile</a>
+        <a href="instructor.html">Instructor</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="assignment.html">Assignments</a>
+        <a href="instructor-submissions.html">Review Submissions</a>
+
+        <button type="button" class="logout-btn" id="logoutButton">
+            Logout
+        </button>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">MEET OUR ARTISTS</div>
+    <h1>Our Passionate Instructors</h1>
+    <p>
+        Learn, create and grow with talented instructors
+        who bring the beauty of art and culture to life.
+    </p>
+</section>
+
+<section class="instructors">
+    <div class="instructor-grid" id="instructorGrid">
+        <p>Loading instructors...</p>
+    </div>
+</section>
+
+<footer class="footer">
+    <h3>🎭 KalaConnect</h3>
+    <p>Discover Your Art. Connect Through Kala.</p>
+    <p>© 2026 KalaConnect. All Rights Reserved.</p>
+</footer>
+
+<script>
+const API_URL = "http://localhost:5000/api";
+
+function getToken() {
+    return localStorage.getItem("kalaConnectToken");
+}
+
+function isInstructor() {
+    const token = getToken();
+    if (!token) return false;
+
+    try {
+        const parts = token.split(".")[1]
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const payload = JSON.parse(
+            atob(parts + "=".repeat((4 - parts.length % 4) % 4))
+        );
+
+        return payload.role === "instructor";
+    } catch (error) {
+        console.error("Unable to verify role:", error);
+        return false;
+    }
+}
+
+function getUserIdFromToken() {
+    try {
+        const token = getToken();
+        const parts = token.split(".")[1]
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const payload = JSON.parse(
+            atob(parts + "=".repeat((4 - parts.length % 4) % 4))
+        );
+
+        return payload.userId || payload.id || payload._id || "";
+    } catch {
+        return "";
+    }
+}
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    localStorage.removeItem("kalaConnectLoggedIn");
+    localStorage.removeItem("kalaConnectToken");
+    window.location.replace("login.html");
+});
+
+function createElement(tag, text, className = "") {
+    const element = document.createElement(tag);
+    element.textContent = text;
+
+    if (className) {
+        element.className = className;
+    }
+
+    return element;
+}
+
+function showStatus(element, message, success) {
+    element.textContent = message;
+    element.style.color = success ? "green" : "red";
+}
+
+async function apiFetch(url, options = {}) {
+    const response = await fetch(url, options);
+
+    let result;
+
+    try {
+        result = await response.json();
+    } catch {
+        result = {};
+    }
+
+    if (!response.ok) {
+        throw new Error(result.message || "Request failed.");
+    }
+
+    return result;
+}
+
+// ==================================
+// LOAD INSTRUCTORS
+// ==================================
+
+async function loadInstructors() {
+    const grid = document.getElementById("instructorGrid");
+
+    try {
+        const [instructors, allClasses] = await Promise.all([
+            apiFetch(`${API_URL}/instructors`),
+            apiFetch(`${API_URL}/classes`)
+        ]);
+
+        let myClasses = [];
+
+        if (isInstructor()) {
+            myClasses = await apiFetch(`${API_URL}/classes/my-classes`, {
+                headers: {
+                    Authorization: `Bearer ${getToken()}`
+                }
+            });
+        }
+
+        grid.innerHTML = "";
+
+        if (!Array.isArray(instructors) || instructors.length === 0) {
+            grid.textContent =
+                "No instructors have been added by the admin yet.";
+            return;
+        }
+
+        instructors.forEach(instructor => {
+            if (!instructor._id) return;
+
+            const specialization = instructor.specialization || "Art";
+            const type = specialization.toLowerCase();
+
+            let icon = "🎭";
+
+            if (type.includes("craft")) icon = "🎨";
+            else if (
+                type.includes("dance") ||
+                type.includes("bharatanatyam")
+            ) icon = "💃";
+            else if (type.includes("sing")) icon = "🎵";
+
+            const card = document.createElement("div");
+            card.className = "instructor-card";
+
+            card.append(
+                createElement("div", icon, "avatar"),
+                createElement("h2", instructor.name || "Instructor"),
+                createElement("span", specialization, "category"),
+                createElement(
+                    "p",
+                    "Experience: " +
+                    (instructor.experience || "Not specified")
+                ),
+                createElement(
+                    "p",
+                    "Qualification: " +
+                    (instructor.qualification || "Not specified")
+                ),
+                createElement(
+                    "p",
+                    instructor.bio ||
+                    "Passionate about teaching art and creativity.",
+                    "bio"
+                )
+            );
+
+            const fee = Number(instructor.classFee || 0);
+
+            card.appendChild(
+                createElement(
+                    "p",
+                    fee > 0
+                        ? `Class Fee: ₹${fee}`
+                        : "Class Fee: Contact instructor",
+                    "fee-display"
+                )
+            );
+
+            // Display UPI ID
+            if (instructor.upiId) {
+                card.appendChild(
+                    createElement("p", "UPI ID: " + instructor.upiId)
+                );
+            }
+
+            if (isInstructor()) {
+                const instructorClasses = myClasses.filter(classData => {
+                    const assigned = classData.instructor;
+
+                    const assignedId = typeof assigned === "object"
+                        ? assigned?._id
+                        : assigned;
+
+                    return String(assignedId) === String(instructor._id);
+                });
+
+                if (
+                    String(instructor.user) ===
+                    getUserIdFromToken()
+                ) {
+                    createFeeManagement(card, instructor);
+                    createPaymentManagement(card, instructor);
+                }
+
+                instructorClasses.forEach(classData => {
+                    createClassManagement(card, classData);
+                });
+
+            } else {
+                const publicClasses = allClasses.filter(classData => {
+                    const assigned = classData.instructor;
+
+                    const assignedId = typeof assigned === "object"
+                        ? assigned?._id
+                        : assigned;
+
+                    if (assignedId) {
+                        return String(assignedId) ===
+                            String(instructor._id);
+                    }
+
+                    return (
+                        (classData.instructorName || "")
+                            .trim().toLowerCase() ===
+                        (instructor.name || "").trim().toLowerCase()
+                    );
+                });
+
+                publicClasses.forEach(classData => {
+                    const info = document.createElement("div");
+                    info.className = "meeting-section";
+
+                    info.append(
+                        createElement("h3", classData.name),
+                        createElement(
+                            "p",
+                            "Class Date: " +
+                            (classData.classDate
+                                ? new Date(classData.classDate)
+                                    .toLocaleDateString("en-IN")
+                                : "Not scheduled")
+                        ),
+                        createElement(
+                            "p",
+                            "Class Timing: " +
+                            (classData.startTime || "Not scheduled") +
+                            " - " +
+                            (classData.endTime || "Not scheduled")
+                        )
+                    );
+
+                    card.appendChild(info);
+                });
+            }
+
+            grid.appendChild(card);
+        });
+
+        if (!grid.children.length) {
+            grid.textContent =
+                "No valid instructor profiles were found.";
+        }
+
+    } catch (error) {
+        console.error("Instructor loading error:", error);
+        grid.textContent = error.message;
+    }
+}
+
+// ==================================
+// INSTRUCTOR FEE MANAGEMENT
+// ==================================
+
+function createFeeManagement(card, instructor) {
+    const section = document.createElement("div");
+    section.className = "meeting-section";
+
+    section.appendChild(
+        createElement("h3", "Manage Class Fee")
+    );
+
+    const label = createElement("label", "Class Fee (₹)");
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "1";
+    input.placeholder = "Enter your class fee";
+    input.value = instructor.classFee || "";
+
+    const button = createElement("button", "Save Class Fee");
+    const status = createElement("p", "", "meeting-status");
+
+    button.addEventListener("click", async function() {
+        const classFee = Number(input.value);
+
+        if (!Number.isFinite(classFee) || classFee <= 0) {
+            showStatus(
+                status,
+                "Enter a valid fee greater than zero.",
+                false
+            );
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+            const result = await apiFetch(
+                `${API_URL}/instructors/my-fee`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({ classFee })
+                }
+            );
+
+            instructor.classFee = result.classFee ?? classFee;
+
+            showStatus(
+                status,
+                result.message || "Class fee updated successfully!",
+                true
+            );
+
+        } catch (error) {
+            showStatus(status, error.message, false);
+        } finally {
+            button.disabled = false;
+            button.textContent = "Save Class Fee";
+        }
+    });
+
+    section.append(label, input, button, status);
+    card.appendChild(section);
+}
+
+// ==================================
+// INSTRUCTOR UPI MANAGEMENT
+// ==================================
+
+function createPaymentManagement(card, instructor) {
+    const section = document.createElement("div");
+    section.className = "meeting-section";
+
+    section.appendChild(
+        createElement("h3", "Manage UPI Payment Details")
+    );
+
+    const upiLabel = createElement("label", "Your UPI ID");
+
+    const upiInput = document.createElement("input");
+    upiInput.type = "text";
+    upiInput.placeholder = "example@upi";
+    upiInput.value = instructor.upiId || "";
+
+    const button = createElement("button", "Save UPI ID");
+    const status = createElement("p", "", "meeting-status");
+
+    button.addEventListener("click", async function() {
+        const upiId = upiInput.value.trim();
+
+        if (!upiId) {
+            showStatus(
+                status,
+                "Please enter your UPI ID.",
+                false
+            );
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+            const result = await apiFetch(
+                `${API_URL}/instructors/my-payment-details`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({ upiId })
+                }
+            );
+
+            instructor.upiId = result.upiId;
+
+            showStatus(
+                status,
+                result.message || "UPI ID saved successfully!",
+                true
+            );
+
+        } catch (error) {
+            showStatus(status, error.message, false);
+        } finally {
+            button.disabled = false;
+            button.textContent = "Save UPI ID";
+        }
+    });
+
+    section.append(
+        upiLabel,
+        upiInput,
+        button,
+        status
+    );
+
+    card.appendChild(section);
+}
+
+// ==================================
+// CLASS MANAGEMENT
+// ==================================
+
+function createClassManagement(card, classData) {
+    const section = document.createElement("div");
+    section.className = "meeting-section";
+
+    section.append(
+        createElement("h3", "Manage Class Schedule"),
+        createElement("p", "Class: " + classData.name)
+    );
+
+    const studentCountBox = document.createElement("div");
+    studentCountBox.className = "student-count";
+
+    const count = Number(
+        classData.registeredStudentsCount ?? 0
+    );
+
+    studentCountBox.append(
+        createElement("h4", "REGISTERED STUDENTS"),
+        createElement(
+            "div",
+            String(Number.isFinite(count) ? count : 0),
+            "count-number"
+        ),
+        createElement(
+            "p",
+            "Students registered for this class",
+            "count-label"
+        )
+    );
+
+    section.appendChild(studentCountBox);
+
+    const dateLabel = createElement("label", "Class Date");
+
+    const dateInput = document.createElement("input");
+    dateInput.type = "date";
+    dateInput.value = classData.classDate
+        ? String(classData.classDate).substring(0, 10)
+        : "";
+
+    const startLabel = createElement("label", "Start Time");
+
+    const startInput = document.createElement("input");
+    startInput.type = "time";
+    startInput.value = classData.startTime || "";
+
+    const endLabel = createElement("label", "End Time");
+
+    const endInput = document.createElement("input");
+    endInput.type = "time";
+    endInput.value = classData.endTime || "";
+
+    const scheduleButton = createElement(
+        "button",
+        "Save Class Schedule"
+    );
+
+    const scheduleStatus = createElement(
+        "p",
+        "",
+        "meeting-status"
+    );
+
+    scheduleButton.addEventListener("click", async function() {
+        const classDate = dateInput.value;
+        const startTime = startInput.value;
+        const endTime = endInput.value;
+
+        if (!classDate || !startTime || !endTime) {
+            showStatus(
+                scheduleStatus,
+                "Please enter date and both times.",
+                false
+            );
+            return;
+        }
+
+        if (endTime <= startTime) {
+            showStatus(
+                scheduleStatus,
+                "End time must be later than start time.",
+                false
+            );
+            return;
+        }
+
+        scheduleButton.disabled = true;
+        scheduleButton.textContent = "Saving...";
+
+        try {
+            const result = await apiFetch(
+                `${API_URL}/classes/schedule/${classData._id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({
+                        classDate,
+                        startTime,
+                        endTime
+                    })
+                }
+            );
+
+            if (result.class) {
+                classData.classDate = result.class.classDate;
+                classData.startTime = result.class.startTime;
+                classData.endTime = result.class.endTime;
+            }
+
+            showStatus(
+                scheduleStatus,
+                "Class schedule saved successfully!",
+                true
+            );
+
+        } catch (error) {
+            showStatus(scheduleStatus, error.message, false);
+        } finally {
+            scheduleButton.disabled = false;
+            scheduleButton.textContent = "Save Class Schedule";
+        }
+    });
+
+    section.append(
+        dateLabel, dateInput,
+        startLabel, startInput,
+        endLabel, endInput,
+        scheduleButton, scheduleStatus
+    );
+
+    section.appendChild(
+        createElement("h3", "Manage Class Meeting")
+    );
+
+    const linkLabel = createElement("label", "Google Meet Link");
+
+    const linkInput = document.createElement("input");
+    linkInput.type = "url";
+    linkInput.placeholder = "Enter Google Meet link";
+    linkInput.value = classData.meetingLink || "";
+
+    const linkButton = createElement(
+        "button",
+        "Save Meeting Link"
+    );
+
+    const linkStatus = createElement(
+        "p",
+        "",
+        "meeting-status"
+    );
+
+    linkButton.addEventListener("click", async function() {
+        const meetingLink = linkInput.value.trim();
+
+        if (!meetingLink) {
+            showStatus(
+                linkStatus,
+                "Please enter a meeting link.",
+                false
+            );
+            return;
+        }
+
+        try {
+            const url = new URL(meetingLink);
+
+            if (!["https:", "http:"].includes(url.protocol)) {
+                throw new Error();
+            }
+        } catch {
+            showStatus(
+                linkStatus,
+                "Please enter a valid meeting URL.",
+                false
+            );
+            return;
+        }
+
+        linkButton.disabled = true;
+        linkButton.textContent = "Saving...";
+
+        try {
+            await apiFetch(
+                `${API_URL}/classes/meeting-link/${classData._id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${getToken()}`
+                    },
+                    body: JSON.stringify({ meetingLink })
+                }
+            );
+
+            classData.meetingLink = meetingLink;
+
+            showStatus(
+                linkStatus,
+                "Meeting link saved successfully!",
+                true
+            );
+
+        } catch (error) {
+            showStatus(linkStatus, error.message, false);
+        } finally {
+            linkButton.disabled = false;
+            linkButton.textContent = "Save Meeting Link";
+        }
+    });
+
+    section.append(
+        linkLabel,
+        linkInput,
+        linkButton,
+        linkStatus
+    );
+
+    card.appendChild(section);
+}
+
+// ==================================
+// START
+// ==================================
+
+loadInstructors();
+</script>
+
+</body>
+</html>

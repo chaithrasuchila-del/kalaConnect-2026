@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | KalaConnect</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fbf7ef;
+    color: #35152f;
+}
+
+header {
+    background: #21131f;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h2 {
+    color: #e5bd88;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e5bd88;
+}
+
+.container {
+    padding: 35px 6%;
+}
+
+.welcome {
+    background: #35152f;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    color: #e5bd88;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #741b43;
+}
+
+.card p {
+    color: #665663;
+    line-height: 1.7;
+}
+
+.stat {
+    font-size: 28px;
+    font-weight: bold;
+    color: #741b43;
+}
+
+.action {
+    display: inline-block;
+    margin-top: 15px;
+    background: #741b43;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.action:hover {
+    background: #35152f;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #21131f;
+    color: white;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px 10px 0 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎭 KalaConnect</h2>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="classes.html">Classes</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="assignment.html">Assignments</a>
+        <a href="event-booking.html">Events</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <h1>Welcome, Student!</h1>
+        <p>Your creative journey starts here. Learn, create and celebrate with KalaConnect.</p>
+    </section>
+
+    <h2 class="section-title">My Learning Overview</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>My Classes</h3>
+            <div class="stat">--</div>
+            <p>Classes you have joined</p>
+            <a href="classes.html" class="action">View Classes</a>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <div class="stat">--</div>
+            <p>Check your attendance record</p>
+            <a href="attendance.html" class="action">View Attendance</a>
+        </div>
+
+        <div class="card">
+            <h3>Assignments</h3>
+            <div class="stat">--</div>
+            <p>Submit and track your assignments</p>
+            <a href="assignment.html" class="action">My Assignments</a>
+        </div>
+
+        <div class="card">
+            <h3>My Events</h3>
+            <div class="stat">--</div>
+            <p>Explore and register for events</p>
+            <a href="event-booking.html" class="action">Explore Events</a>
+        </div>
+    </div>
+
+    <h2 class="section-title">Quick Access</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Dance Classes</h3>
+            <p>Improve your Bharatanatyam skills with our instructors.</p>
+            <a href="my-classes.html" class="action">View My Classes</a>
+        </div>
+
+        <div class="card">
+            <h3>Craft Classes</h3>
+            <p>Discover creativity through handmade crafts.</p>
+            <a href="my-classes.html" class="action">View My Classes</a>
+        </div>
+
+        <div class="card">
+            <h3>Singing Classes</h3>
+            <p>Learn music and develop your singing skills.</p>
+            <a href="my-classes.html" class="action">View My Classes</a>>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 KalaConnect | Discover Your Art. Connect Through Kala.
+</footer>
+
+<script>
+function checkLogin() {
+    const email = localStorage.getItem("kalaConnectLoggedIn");
+    const token = localStorage.getItem("kalaConnectToken");
+
+    if (!email || !token) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+    }
+}
+
+function logout() {
+    localStorage.removeItem("kalaConnectLoggedIn");
+    localStorage.removeItem("kalaConnectToken");
+    window.location.href = "login.html";
+}
+
+checkLogin();
+</script>
+
+</body>
+</html>

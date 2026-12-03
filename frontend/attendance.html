@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Attendance | KalaConnect</title>
+
+<script>
+function checkLogin() {
+    const email = localStorage.getItem("kalaConnectLoggedIn");
+    const token = localStorage.getItem("kalaConnectToken");
+
+    if (!email || !token) {
+        window.location.replace("login.html");
+    }
+}
+
+checkLogin();
+window.addEventListener("pageshow", checkLogin);
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fbf7ef;
+    color: #35152f;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    background: #21131f;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e5bd88;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    color: #e5bd88;
+}
+
+.logout-btn {
+    background: #e5bd88;
+    color: #21131f;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: 40px auto;
+    min-height: 65vh;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #765d73;
+    line-height: 1.6;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(53,21,47,0.09);
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5bdd9;
+    border-radius: 7px;
+    margin-bottom: 17px;
+    font-size: 14px;
+    background: white;
+}
+
+button {
+    background: #713b68;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #35152f;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.student-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 5px;
+    border-bottom: 1px solid #ead9ef;
+    flex-wrap: wrap;
+}
+
+.student-row select {
+    width: 135px;
+    margin: 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #f2eaf5;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    color: #713b68;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: #765d73;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.attendance-table th,
+.attendance-table td {
+    padding: 13px;
+    border-bottom: 1px solid #ead9ef;
+    text-align: left;
+}
+
+.attendance-table th {
+    background: #f2eaf5;
+}
+
+.present {
+    color: #16803c;
+    font-weight: bold;
+}
+
+.absent {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer {
+    background: #21131f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+.footer p {
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header {
+        justify-content: center;
+    }
+
+    .nav {
+        justify-content: center;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+
+    .attendance-table {
+        font-size: 12px;
+    }
+
+    .attendance-table th,
+    .attendance-table td {
+        padding: 9px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="logo">KalaConnect</div>
+
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="classes.html">Classes</a>
+        <a href="profile.html">My Profile</a>
+        <a href="instructor.html">Instructor</a>
+
+        <button class="logout-btn" id="logoutButton">
+            Logout
+        </button>
+    </nav>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <section class="heading">
+        <h1>Attendance Management</h1>
+        <p>
+            Manage and track your class attendance through KalaConnect.
+        </p>
+    </section>
+
+    <!-- INSTRUCTOR DASHBOARD -->
+
+    <section id="instructorDashboard" style="display:none;">
+
+        <div class="panel">
+
+            <h2>Mark Student Attendance</h2>
+
+            <label for="classSelect">Select Class</label>
+
+            <select id="classSelect">
+                <option value="">Loading your classes...</option>
+            </select>
+
+            <label for="attendanceDate">Attendance Date</label>
+
+            <input type="date" id="attendanceDate">
+
+            <button id="loadStudentsButton">
+                Load Registered Students
+            </button>
+
+            <p class="message" id="instructorMessage"></p>
+
+        </div>
+
+        <div class="panel" id="studentPanel" style="display:none;">
+
+            <h2>Registered Students</h2>
+
+            <div id="studentList"></div>
+
+            <button id="saveAttendanceButton">
+                Save Attendance
+            </button>
+
+            <p class="message" id="saveMessage"></p>
+
+        </div>
+
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+
+    <section id="studentDashboard" style="display:none;">
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3 id="totalClasses">0</h3>
+                <p>Total Classes</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="presentClasses">0</h3>
+                <p>Present</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="absentClasses">0</h3>
+                <p>Absent</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="attendancePercentage">0%</h3>
+                <p>Attendance</p>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <h2>My Attendance Records</h2>
+
+            <div id="attendanceRecords">
+                Loading attendance...
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <h3>KalaConnect</h3>
+    <p>Discover Your Art. Connect Through Kala.</p>
+    <p>© 2026 KalaConnect. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const API_URL = "http://localhost:5000/api";
+
+const token = localStorage.getItem("kalaConnectToken");
+
+// GET LOGGED-IN USER ROLE
+
+function getUserRole() {
+
+    try {
+
+        const parts = token.split(".")[1]
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const payload = JSON.parse(
+            atob(parts + "=".repeat((4 - parts.length % 4) % 4))
+        );
+
+        return payload.role;
+
+    } catch (error) {
+
+        console.error("Role error:", error);
+        return null;
+
+    }
+}
+
+// LOGOUT
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+
+    if (!confirm("Are you sure you want to logout?")) return;
+
+    localStorage.removeItem("kalaConnectLoggedIn");
+    localStorage.removeItem("kalaConnectToken");
+
+    window.location.replace("login.html");
+
+});
+
+// SET TODAY'S DATE
+
+const today = new Date();
+
+const localDate =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+document.getElementById("attendanceDate").value = localDate;
+
+// INITIALIZE PAGE
+
+const role = getUserRole();
+
+if (role === "instructor") {
+
+    document.getElementById("instructorDashboard").style.display = "block";
+
+    loadInstructorClasses();
+
+} else if (role === "student") {
+
+    document.getElementById("studentDashboard").style.display = "block";
+
+    loadStudentAttendance();
+
+} else {
+
+    alert("Attendance is available for students and instructors.");
+
+    window.location.replace("index.html");
+
+}
+
+// ========================================
+// INSTRUCTOR: LOAD ASSIGNED CLASSES
+// ========================================
+
+async function loadInstructorClasses() {
+
+    const select = document.getElementById("classSelect");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/classes/my-classes`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const classes = await response.json();
+
+        if (!response.ok) {
+            throw new Error(classes.message || "Unable to load classes.");
+        }
+
+        select.innerHTML = "";
+
+        if (!classes.length) {
+
+            select.innerHTML =
+                '<option value="">No assigned classes found</option>';
+
+            return;
+        }
+
+        select.innerHTML =
+            '<option value="">Choose a class</option>';
+
+        classes.forEach(classItem => {
+
+            const option = document.createElement("option");
+
+            option.value = classItem._id;
+            option.textContent = classItem.name;
+
+            select.appendChild(option);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        select.innerHTML =
+            '<option value="">Unable to load classes</option>';
+
+        document.getElementById("instructorMessage").textContent =
+            error.message;
+
+    }
+
+}
+
+// ========================================
+// INSTRUCTOR: LOAD REGISTERED STUDENTS
+// ========================================
+
+document.getElementById("loadStudentsButton").addEventListener(
+    "click",
+    loadRegisteredStudents
+);
+
+async function loadRegisteredStudents() {
+
+    const classId = document.getElementById("classSelect").value;
+
+    const date = document.getElementById("attendanceDate").value;
+
+    const message = document.getElementById("instructorMessage");
+
+    const panel = document.getElementById("studentPanel");
+
+    const list = document.getElementById("studentList");
+
+    if (!classId) {
+        message.textContent = "Please select a class.";
+        return;
+    }
+
+    if (!date) {
+        message.textContent = "Please select an attendance date.";
+        return;
+    }
+
+    message.textContent = "Loading students...";
+
+    panel.style.display = "none";
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/attendance/students/${classId}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to load students.");
+        }
+
+        const students = Array.isArray(result)
+            ? result
+            : result.students;
+
+        if (!Array.isArray(students) || students.length === 0) {
+
+            message.textContent =
+                "No students have registered for this class.";
+
+            return;
+        }
+
+        list.innerHTML = "";
+
+        students.forEach(student => {
+
+            const studentId = student._id || student.id;
+
+            const row = document.createElement("div");
+            row.className = "student-row";
+
+            const name = document.createElement("span");
+            name.textContent = student.name || "Student";
+
+            const select = document.createElement("select");
+
+            select.dataset.studentId = studentId;
+
+            const present = document.createElement("option");
+            present.value = "Present";
+            present.textContent = "Present";
+
+            const absent = document.createElement("option");
+            absent.value = "Absent";
+            absent.textContent = "Absent";
+
+            select.append(present, absent);
+
+            row.append(name, select);
+
+            list.appendChild(row);
+
+        });
+
+        panel.style.display = "block";
+
+        message.textContent =
+            students.length + " registered student(s) loaded.";
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+// ========================================
+// INSTRUCTOR: SAVE ATTENDANCE
+// ========================================
+
+document.getElementById("saveAttendanceButton").addEventListener(
+    "click",
+    saveAttendance
+);
+
+async function saveAttendance() {
+
+    const classId = document.getElementById("classSelect").value;
+
+    const date = document.getElementById("attendanceDate").value;
+
+    const message = document.getElementById("saveMessage");
+
+    const attendance = [];
+
+    document.querySelectorAll("#studentList select").forEach(select => {
+
+        attendance.push({
+            studentId: select.dataset.studentId,
+            status: select.value
+        });
+
+    });
+
+    if (!attendance.length) {
+        message.textContent = "No students available.";
+        return;
+    }
+
+    const button = document.getElementById("saveAttendanceButton");
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/attendance/mark`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+
+                body: JSON.stringify({
+                    classId,
+                    date,
+                    attendance
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to save attendance.");
+        }
+
+        message.textContent =
+            result.message || "Attendance saved successfully!";
+
+        message.style.color = "green";
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Save Attendance";
+
+    }
+
+}
+
+// ========================================
+// STUDENT: VIEW ATTENDANCE
+// ========================================
+
+async function loadStudentAttendance() {
+
+    const recordsDiv = document.getElementById("attendanceRecords");
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/attendance/my-attendance`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to load attendance.");
+        }
+
+        const records = Array.isArray(result)
+            ? result
+            : (result.records || result.attendance || []);
+
+        const total = result.total ?? records.length;
+
+        const present = result.present ??
+            records.filter(item => item.status === "Present").length;
+
+        const absent = result.absent ??
+            records.filter(item => item.status === "Absent").length;
+
+        const percentage = result.percentage ??
+            (total > 0 ? Math.round((present / total) * 100) : 0);
+
+        document.getElementById("totalClasses").textContent = total;
+
+        document.getElementById("presentClasses").textContent = present;
+
+        document.getElementById("absentClasses").textContent = absent;
+
+        document.getElementById("attendancePercentage").textContent =
+            percentage + "%";
+
+        if (!records.length) {
+
+            recordsDiv.textContent =
+                "No attendance records available yet.";
+
+            return;
+        }
+
+        const table = document.createElement("table");
+        table.className = "attendance-table";
+
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+
+        ["Class", "Date", "Status"].forEach(text => {
+
+            const th = document.createElement("th");
+            th.textContent = text;
+
+            headerRow.appendChild(th);
+
+        });
+
+        thead.appendChild(headerRow);
+
+        const tbody = document.createElement("tbody");
+
+        records.forEach(record => {
+
+            const row = document.createElement("tr");
+
+            const classCell = document.createElement("td");
+
+            classCell.textContent =
+                record.class?.name || record.className || "Class";
+
+            const dateCell = document.createElement("td");
+
+            dateCell.textContent = record.date
+                ? new Date(record.date).toLocaleDateString("en-IN")
+                : "-";
+
+            const statusCell = document.createElement("td");
+
+            statusCell.textContent = record.status;
+
+            statusCell.className =
+                record.status === "Present" ? "present" : "absent";
+
+            row.append(classCell, dateCell, statusCell);
+
+            tbody.appendChild(row);
+
+        });
+
+        table.append(thead, tbody);
+
+        recordsDiv.innerHTML = "";
+        recordsDiv.appendChild(table);
+
+    } catch (error) {
+
+        console.error(error);
+
+        recordsDiv.textContent = error.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

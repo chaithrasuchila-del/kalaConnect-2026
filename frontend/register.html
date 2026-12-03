@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | KalaConnect</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="index.html">🎭 KalaConnect</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="classes.html">Classes</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="form-page">
+        <form class="form-card" id="registerForm">
+
+            <p class="eyebrow">JOIN OUR COMMUNITY</p>
+            <h1>Create Your Account</h1>
+
+            <p class="muted">
+                Enter your details to create your KalaConnect profile.
+            </p>
+
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text"
+                   placeholder="Enter your full name" required>
+
+            <label for="regEmail">Email Address</label>
+            <input id="regEmail" name="email" type="email"
+                   placeholder="Enter your email" required>
+
+            <!-- OPTIONAL PARENT EMAIL: STUDENTS ONLY -->
+            <div id="parentEmailSection" hidden>
+                <label for="parentEmail">Parent Email (Optional)</label>
+                <input id="parentEmail" name="parentEmail" type="email"
+                       placeholder="Enter parent email address">
+            </div>
+
+            <label for="regPassword">Password</label>
+            <input id="regPassword" name="password" type="password"
+                   minlength="6" placeholder="At least 6 characters" required>
+
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel"
+                   placeholder="Enter phone number" required>
+
+            <label for="city">City</label>
+            <input id="city" name="city" type="text"
+                   placeholder="Enter your city" required>
+
+            <label for="role">Choose Account Type</label>
+            <select id="role" name="role" required>
+                <option value="">Select account type</option>
+                <option value="student">Student</option>
+                <option value="instructor">Instructor</option>
+            </select>
+
+            <div id="classSelection" hidden>
+                <label for="selectedClass">Choose Your Class</label>
+                <select id="selectedClass" name="selectedClass">
+                    <option value="">Select a class</option>
+                    <option value="Bharatanatyam">Bharatanatyam</option>
+                    <option value="Craft">Craft</option>
+                    <option value="Singing">Singing</option>
+                </select>
+            </div>
+
+            <label for="photo">
+                Profile Photo (optional, maximum 500 KB)
+            </label>
+            <input id="photo" name="photo" type="file" accept="image/*">
+
+            <button class="btn full" type="submit">
+                Create Account
+            </button>
+
+            <p id="registerMessage" class="message" aria-live="polite"></p>
+
+            <p class="form-bottom">
+                Already registered?
+                <a href="login.html">Login here</a>
+            </p>
+
+        </form>
+    </main>
+
+    <footer>
+        © 2026 KalaConnect
+    </footer>
+
+    <script>
+        const roleSelect = document.getElementById("role");
+        const classSelection = document.getElementById("classSelection");
+        const selectedClass = document.getElementById("selectedClass");
+        const parentEmailSection =
+            document.getElementById("parentEmailSection");
+        const parentEmailInput =
+            document.getElementById("parentEmail");
+
+        roleSelect.addEventListener("change", function () {
+
+            if (this.value === "student") {
+                classSelection.hidden = false;
+                selectedClass.required = true;
+                parentEmailSection.hidden = false;
+            } else {
+                classSelection.hidden = true;
+                selectedClass.required = false;
+                selectedClass.value = "";
+
+                parentEmailSection.hidden = true;
+                parentEmailInput.value = "";
+            }
+        });
+    </script>
+
+</body>
+</html>

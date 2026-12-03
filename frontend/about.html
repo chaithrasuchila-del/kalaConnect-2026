@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | KalaConnect</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fbf7ef;
+      color: #35152f;
+      line-height: 1.7;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: #21131f;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(33, 19, 31, 0.15);
+    }
+
+    .logo {
+      color: #e5bd88;
+      font-size: 25px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .navbar nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .navbar nav a {
+      color: #fffaf5;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .navbar nav a:hover {
+      color: #e5bd88;
+    }
+
+    .navbar nav .nav-button {
+      background: #e5bd88;
+      color: #35152f;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-weight: 700;
+    }
+
+    .navbar nav .nav-button:hover {
+      background: #f5d8ad;
+      color: #35152f;
+    }
+
+    /* Hero section */
+    .about-hero {
+      min-height: 430px;
+      padding: 85px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top left,
+          rgba(229, 189, 136, 0.25), transparent 45%),
+        linear-gradient(135deg, #35152f, #642346 60%, #4a1c3d);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-symbol {
+      font-size: 58px;
+      margin-bottom: 15px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      color: #e5bd88;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 14px;
+    }
+
+    .about-hero h1 {
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-hero h1 span {
+      color: #e5bd88;
+    }
+
+    .about-hero .hero-description {
+      max-width: 690px;
+      color: #f6eaf1;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: #e5bd88;
+      color: #35152f;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 27px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .hero-button:hover {
+      transform: translateY(-3px);
+      background: white;
+      box-shadow: 0 8px 22px #00000025;
+    }
+
+    /* Main content */
+    .section {
+      width: 90%;
+      max-width: 1150px;
+      margin: auto;
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading .eyebrow {
+      color: #8b4566;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 4vw, 38px);
+      margin-bottom: 12px;
+      color: #35152f;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      margin: auto;
+      color: #766574;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .art-card {
+      background: #fff;
+      padding: 32px 25px;
+      border-radius: 18px;
+      border: 1px solid #eee0e7;
+      box-shadow: 0 8px 25px rgba(53, 21, 47, 0.06);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .art-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 35px rgba(53, 21, 47, 0.13);
+    }
+
+    .art-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      background: #f7e9ef;
+      font-size: 35px;
+    }
+
+    .art-card:nth-child(2) .art-icon {
+      background: #f9efd9;
+    }
+
+    .art-card:nth-child(3) .art-icon {
+      background: #eee7f4;
+    }
+
+    .art-card h3 {
+      color: #741b43;
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .art-card p {
+      color: #766574;
+      font-size: 14px;
+    }
+
+    /* About information */
+    .about-copy {
+      margin-top: 75px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: #f3e8ed;
+      padding: 45px;
+      border-radius: 22px;
+    }
+
+    .about-copy h2 {
+      color: #35152f;
+      font-size: 30px;
+      line-height: 1.35;
+      margin-bottom: 15px;
+    }
+
+    .about-copy p {
+      color: #6c5868;
+      margin-bottom: 20px;
+    }
+
+    .benefit-list {
+      list-style: none;
+      margin: 15px 0 25px;
+    }
+
+    .benefit-list li {
+      margin: 12px 0;
+      color: #50354a;
+    }
+
+    .benefit-list li span {
+      color: #741b43;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .about-visual {
+      background: linear-gradient(145deg, #35152f, #741b43);
+      color: white;
+      padding: 38px 25px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .about-visual .visual-icon {
+      font-size: 65px;
+      margin-bottom: 15px;
+    }
+
+    .about-visual h3 {
+      color: #e5bd88;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .about-visual p {
+      color: #f4e7ef;
+      margin: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      background: #741b43;
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #541332;
+      transform: translateY(-2px);
+    }
+
+    /* Bottom banner */
+    .join-banner {
+      margin-top: 65px;
+      padding: 45px 25px;
+      text-align: center;
+      background: #21131f;
+      color: white;
+      border-radius: 20px;
+    }
+
+    .join-banner h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .join-banner p {
+      color: #e5d5e0;
+      margin-bottom: 23px;
+    }
+
+    footer {
+      padding: 25px 15px;
+      background: #21131f;
+      color: #e9dce5;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Responsive design */
+    @media (max-width: 850px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-copy {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        justify-content: center;
+      }
+
+      .navbar nav {
+        justify-content: center;
+        gap: 13px;
+      }
+
+      .about-hero {
+        padding: 65px 20px;
+      }
+
+      .about-hero .hero-description {
+        font-size: 15px;
+      }
+
+      .section {
+        padding: 50px 0;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-copy {
+        padding: 23px;
+      }
+
+      .join-banner h2 {
+        font-size: 25px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="index.html">🎭 KalaConnect</a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="classes.html">Classes</a>
+      <a href="profile.html">My Profile</a>
+      <a href="login.html">Login</a>
+      <a class="nav-button" href="register.html">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="hero-symbol">🎭</div>
+      <p class="eyebrow">OUR STORY · OUR CULTURE · OUR FUTURE</p>
+
+      
+<h1>
+  <span class="welcome-text">Welcome to</span>
+  <span>KalaConnect</span>
+</h1>
+
+
+      <p class="hero-description">
+        A creative space where tradition meets technology.
+        Discover your talent, learn from passionate instructors,
+        and celebrate the beauty of Indian arts and culture.
+      </p>
+
+      <a href="classes.html" class="hero-button">
+        Discover Our Classes &nbsp; →
+      </a>
+    </section>
+
+    <section class="section">
+
+      <div class="section-heading">
+        <p class="eyebrow">WHAT WE STAND FOR</p>
+        <h2>Our Purpose, Our Passion</h2>
+        <p>
+          We believe that every talent deserves an opportunity
+          to grow, every tradition deserves to be preserved,
+          and every learner deserves a place to belong.
+        </p>
+      </div>
+
+      <div class="card-grid">
+
+        <article class="art-card">
+          <div class="art-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>
+            To make learning cultural arts easier and more
+            accessible by connecting students and instructors
+            through one simple digital platform.
+          </p>
+        </article>
+
+        <article class="art-card">
+          <div class="art-icon">🌱</div>
+          <h3>Our Vision</h3>
+          <p>
+            To inspire creativity, preserve artistic traditions,
+            and encourage the next generation to explore
+            their cultural heritage.
+          </p>
+        </article>
+
+        <article class="art-card">
+          <div class="art-icon">🤝</div>
+          <h3>Our Community</h3>
+          <p>
+            To build a supportive community where learners
+            and instructors connect through classes, events,
+            assignments, and meaningful feedback.
+          </p>
+        </article>
+
+      </div>
+
+      <section class="about-copy">
+        <div>
+          <p class="eyebrow">EXPLORE KALACONNECT</p>
+          <h2>One Platform.<br>Many Creative Possibilities.</h2>
+
+          <p>
+            KalaConnect brings cultural learning and class
+            management together in one convenient place.
+            Students can discover classes, learn about instructors,
+            and keep track of their learning activities.
+          </p>
+
+          <ul class="benefit-list">
+            <li><span>✓</span> Explore Bharatanatyam, singing, and craft</li>
+            <li><span>✓</span> View instructors and class schedules</li>
+            <li><span>✓</span> Join classes and access class links</li>
+            <li><span>✓</span> Track attendance and assignments</li>
+            <li><span>✓</span> Discover events and share feedback</li>
+          </ul>
+
+          <a href="classes.html" class="btn">
+            Explore Classes →
+          </a>
+        </div>
+
+        <div class="about-visual">
+          <div class="visual-icon">🎨</div>
+          <h3>Learn. Create. Connect.</h3>
+          <p>
+            Every art has a story. Every learner has a dream.
+            KalaConnect brings them together.
+          </p>
+        </div>
+      </section>
+
+      <section class="join-banner">
+        <h2>Your Creative Journey Starts Here</h2>
+        <p>
+          Discover a class, meet an instructor, and take
+          the next step in your artistic journey.
+        </p>
+        <a href="register.html" class="hero-button">
+          Join KalaConnect →
+        </a>
+      </section>
+
+    </section>
+  </main>
+
+  <footer>
+    © 2026 KalaConnect | Connecting People Through Art and Culture.
+  </footer>
+
+</body>
+</html>
+```

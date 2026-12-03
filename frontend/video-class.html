@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Class | KalaConnect</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fbf7ef;
+      color: #35152f;
+    }
+
+    header {
+      background: #21131f;
+      color: #e5bd88;
+      padding: 20px 5%;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px #35152f15;
+      margin-bottom: 22px;
+    }
+
+    h1, h2 {
+      color: #741b43;
+    }
+
+    .meeting {
+      background: #21131f;
+      color: white;
+      min-height: 180px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    button, .button {
+      display: inline-block;
+      background: #741b43;
+      color: white;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 15px;
+      margin: 5px 5px 5px 0;
+    }
+
+    button:hover, .button:hover {
+      background: #541332;
+    }
+
+    #message {
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 20px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>🎭 KalaConnect — Live Class</header>
+
+  <main>
+    <section class="panel">
+      <h1 id="classTitle">Your Class</h1>
+      <p id="classInfo">
+        Welcome! Your online class details will appear here.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Video Class Room</h2>
+
+      <div class="meeting">
+        <p>
+          Your live class will open in Google Meet.
+          Click the button below to join.
+        </p>
+      </div>
+
+      <p id="message">
+        Ask your instructor for the meeting link if you don't have one.
+      </p>
+
+      <button type="button" id="joinMeeting">
+        Join Video Call
+      </button>
+
+      <a class="button" href="classes.html">
+        Back to Classes
+      </a>
+    </section>
+  </main>
+
+  <script>
+    // Replace each example with the real meeting link
+    // created by your instructor in Google Meet.
+    const meetingLinks = {
+      "Bharatanatyam": "",
+      "Craft": "",
+      "Singing": "PASTE_YOUR_GOOGLE_MEET_LINK_HERE"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const className = params.get("class") || "Class";
+
+    document.getElementById("classTitle").textContent =
+      className + " Live Class";
+
+    const classDetails = {
+      "Bharatanatyam": "Instructor: Ms. Ananya | Saturday and Sunday | 10:00–11:00 AM",
+      "Craft": "Instructor: Ms. Kavya | Sunday | 3:00–4:00 PM | Offline",
+      "Singing": "Instructor: Ms. Shreya | Saturday | 5:00–6:00 PM"
+    };
+
+    document.getElementById("classInfo").textContent =
+      classDetails[className] || "Please check your class details.";
+
+    const joinButton = document.getElementById("joinMeeting");
+    const message = document.getElementById("message");
+
+    joinButton.addEventListener("click", function () {
+      const link = meetingLinks[className];
+
+      if (!link) {
+        message.textContent =
+          "The instructor has not added a meeting link for this class yet.";
+        return;
+      }
+
+      if (!link.startsWith("https://meet.google.com/")) {
+        message.textContent =
+          "Please add a valid Google Meet link in video-class.html.";
+        return;
+      }
+
+      window.open(link, "_blank", "noopener,noreferrer");
+    });
+
+    if (className === "Craft") {
+      message.textContent =
+        "This class is listed as offline, so a video meeting link may not be available.";
+    }
+  </script>
+</body>
+</html>

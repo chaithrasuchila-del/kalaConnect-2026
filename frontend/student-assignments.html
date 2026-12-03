@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Assignments | KalaConnect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fbf7ef;
+            color: #35152f;
+        }
+
+        header {
+            background: #21131f;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h2 {
+            color: #e5bd88;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        nav a:hover {
+            color: #e5bd88;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            margin-bottom: 10px;
+        }
+
+        .assignment-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px #00000012;
+        }
+
+        .assignment-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .assignment-card p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .due-date {
+            color: #7b3c70;
+            font-weight: bold;
+        }
+
+        .upload-section {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #eee;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: 15px 0;
+            width: 100%;
+        }
+
+        button {
+            background: #35152f;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #63345a;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status {
+            margin-top: 12px;
+            font-weight: bold;
+            color: #7b3c70;
+        }
+
+        .feedback {
+            background: #fbf7ef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        .rating {
+            color: #b87919;
+            font-size: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #21131f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🎭 KalaConnect</h2>
+
+    <nav>
+        <a href="classes.html">Classes</a>
+        <a href="profile.html">My Profile</a>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>My Assignments</h1>
+        <p>View assignments, submit your work and receive instructor feedback.</p>
+    </div>
+
+    <div id="assignmentList">
+        Loading assignments...
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 KalaConnect | Discover Your Art. Connect Through Kala.</p>
+</footer>
+
+<script>
+
+const API_URL = "http://localhost:5000/api";
+
+const token = localStorage.getItem("kalaConnectToken");
+const loggedInEmail = localStorage.getItem("kalaConnectLoggedIn");
+
+if (!token || !loggedInEmail) {
+    alert("Please login first.");
+    window.location.href = "login.html";
+}
+
+// Store assignments and student submissions
+let assignments = [];
+let submissions = [];
+
+// LOAD ASSIGNMENTS AND SUBMISSIONS
+async function loadAssignments() {
+
+    const assignmentList = document.getElementById("assignmentList");
+
+    try {
+
+        const [assignmentResponse, submissionResponse] =
+            await Promise.all([
+
+                fetch(`${API_URL}/assignments`),
+
+                fetch(`${API_URL}/submissions/my-submissions`, {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                })
+
+            ]);
+
+        const assignmentData = await assignmentResponse.json();
+        const submissionData = await submissionResponse.json();
+
+        if (!assignmentResponse.ok) {
+            throw new Error("Unable to load assignments.");
+        }
+
+        if (!submissionResponse.ok) {
+            throw new Error(
+                submissionData.message || "Unable to load your submissions."
+            );
+        }
+
+        assignments = assignmentData;
+        submissions = submissionData;
+
+        assignmentList.innerHTML = "";
+
+        if (assignments.length === 0) {
+
+            assignmentList.innerHTML =
+                '<div class="empty">No assignments available yet.</div>';
+
+            return;
+        }
+
+        assignments.forEach(item => {
+
+            const card = document.createElement("div");
+            card.className = "assignment-card";
+
+            const title = document.createElement("h2");
+            title.textContent = item.title;
+
+            const className = document.createElement("p");
+            className.textContent = "Class: " + item.className;
+
+            const description = document.createElement("p");
+            description.textContent = item.description;
+
+            const dueDate = document.createElement("p");
+            dueDate.className = "due-date";
+            dueDate.textContent = "Submission Deadline: " +
+                new Date(item.dueDate).toLocaleDateString();
+
+            card.append(title, className, description, dueDate);
+
+            const existingSubmission = submissions.find(submission =>
+                submission.assignment &&
+                submission.assignment._id === item._id
+            );
+
+            if (existingSubmission) {
+
+                showSubmissionFeedback(card, existingSubmission);
+
+            } else {
+
+                createUploadSection(card, item);
+
+            }
+
+            assignmentList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        assignmentList.textContent = error.message;
+
+    }
+}
+
+// CREATE UPLOAD SECTION
+function createUploadSection(card, assignment) {
+
+    const section = document.createElement("div");
+    section.className = "upload-section";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Submit Your Assignment";
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".pdf,.jpg,.jpeg,.png";
+
+    const help = document.createElement("p");
+    help.textContent = "Allowed files: PDF, JPG and PNG. Maximum size: 5 MB.";
+
+    const button = document.createElement("button");
+    button.textContent = "Submit Assignment";
+
+    const message = document.createElement("p");
+    message.className = "status";
+
+    button.addEventListener("click", async () => {
+
+        if (!fileInput.files.length) {
+            alert("Please select a file first.");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        const allowedExtensions = ["pdf", "jpg", "jpeg", "png"];
+        const extension = file.name.split(".").pop().toLowerCase();
+
+        if (!allowedExtensions.includes(extension)) {
+            alert("Only PDF, JPG and PNG files are allowed.");
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("File size must not exceed 5 MB.");
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append("assignmentId", assignment._id);
+        formData.append("assignmentFile", file);
+
+        try {
+
+            button.disabled = true;
+            button.textContent = "Submitting...";
+
+            const response = await fetch(
+                `${API_URL}/submissions/submit`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    },
+                    body: formData
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Submission failed.");
+            }
+
+            alert("Assignment submitted successfully!");
+
+            await loadAssignments();
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            button.disabled = false;
+            button.textContent = "Submit Assignment";
+
+        }
+
+    });
+
+    section.append(heading, help, fileInput, button, message);
+
+    card.appendChild(section);
+}
+
+// DISPLAY SUBMISSION AND INSTRUCTOR FEEDBACK
+function showSubmissionFeedback(card, submission) {
+
+    const section = document.createElement("div");
+    section.className = "feedback";
+
+    const status = document.createElement("h3");
+    status.textContent = "Submission Status: " + submission.status;
+
+    const file = document.createElement("p");
+    file.textContent = "Uploaded File: " + submission.originalFileName;
+
+    const submittedDate = document.createElement("p");
+    submittedDate.textContent = "Submitted On: " +
+        new Date(submission.submittedAt).toLocaleString();
+
+    section.append(status, file, submittedDate);
+
+    if (submission.status === "Reviewed") {
+
+        const reviewTitle = document.createElement("h3");
+        reviewTitle.textContent = "Instructor Feedback";
+
+        const rating = document.createElement("p");
+        rating.className = "rating";
+        rating.textContent =
+            "Rating: " +
+            "★".repeat(submission.rating || 0) +
+            "☆".repeat(5 - (submission.rating || 0));
+
+        const comment = document.createElement("p");
+        comment.textContent = "Comment: " + submission.comment;
+
+        section.append(reviewTitle, rating, comment);
+
+    } else {
+
+        const pending = document.createElement("p");
+        pending.textContent = "Your instructor has not reviewed this assignment yet.";
+
+        section.appendChild(pending);
+
+    }
+
+    card.appendChild(section);
+}
+
+loadAssignments();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Booking | KalaConnect</title>
+
+    <script>
+        function checkLogin() {
+            const email = localStorage.getItem("kalaConnectLoggedIn");
+            const token = localStorage.getItem("kalaConnectToken");
+
+            if (!email || !token) {
+                window.location.replace("login.html");
+            }
+        }
+
+        checkLogin();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #fbf7ef;
+            color: #35152f;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #21131f;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e5bd88;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #e5bd88;
+        }
+
+        .logout-btn {
+            background: #e5bd88;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h1 {
+            font-size: 36px;
+        }
+
+        .heading p {
+            color: #705d6b;
+            line-height: 1.6;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .event-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 5px 18px rgba(53, 21, 47, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-card h2 {
+            color: #741b43;
+            margin-top: 0;
+        }
+
+        .event-card p {
+            line-height: 1.6;
+        }
+
+        .event-info {
+            background: #fbf7ef;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .book-btn {
+            width: 100%;
+            margin-top: auto;
+            padding: 12px;
+            background: #741b43;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .book-btn:hover {
+            background: #541332;
+        }
+
+        .book-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .my-bookings {
+            margin-top: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .booking-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: #fbf7ef;
+            border-left: 4px solid #e5bd88;
+            border-radius: 6px;
+        }
+
+        footer {
+            background: #21131f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 800px) {
+            .event-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 550px) {
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="logo">🎭 KalaConnect</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="classes.html">Classes</a>
+        <a href="attendance.html">Attendance</a>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>Upcoming Events</h1>
+
+        <p>
+            Explore upcoming KalaConnect events and book your place
+            to participate in exciting cultural activities.
+        </p>
+    </section>
+
+    <section class="event-grid" id="eventList">
+        <p>Loading events...</p>
+    </section>
+
+    <section class="my-bookings">
+
+        <h2>My Event Bookings</h2>
+
+        <div id="myBookings">
+            Loading your bookings...
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 KalaConnect | Learn, Create, Connect.
+</footer>
+
+<script>
+
+    const API = "http://localhost:5000/api/events";
+
+    const token = localStorage.getItem("kalaConnectToken");
+
+    function logout() {
+
+        if (!confirm("Are you sure you want to logout?")) {
+            return;
+        }
+
+        localStorage.removeItem("kalaConnectLoggedIn");
+        localStorage.removeItem("kalaConnectToken");
+
+        window.location.replace("login.html");
+    }
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "Not specified";
+        }
+
+        const date = new Date(dateValue);
+
+        if (isNaN(date.getTime())) {
+            return "Not specified";
+        }
+
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    async function loadEvents() {
+
+        const eventList = document.getElementById("eventList");
+
+        try {
+
+            const response = await fetch(API);
+
+            const events = await response.json();
+
+            if (!response.ok) {
+                throw new Error(events.message || "Unable to load events");
+            }
+
+            eventList.innerHTML = "";
+
+            if (!events.length) {
+
+                eventList.innerHTML =
+                    "<p>No upcoming events are available currently.</p>";
+
+                return;
+            }
+
+            events.forEach(event => {
+
+                const card = document.createElement("article");
+
+                card.className = "event-card";
+
+                const title = document.createElement("h2");
+                title.textContent = event.title;
+
+                const description = document.createElement("p");
+                description.textContent = event.description;
+
+                const info = document.createElement("div");
+                info.className = "event-info";
+
+                const date = document.createElement("p");
+                date.textContent = "📅 Date: " + formatDate(event.date);
+
+                const time = document.createElement("p");
+                time.textContent = "🕒 Time: " + (event.time || "Not specified");
+
+                const venue = document.createElement("p");
+                venue.textContent = "📍 Venue: " + (event.venue || "Not specified");
+
+                const seats = document.createElement("p");
+                seats.textContent = "Available seats: " +
+                    (event.availableSeats ?? "Not specified");
+
+                info.append(date, time, venue, seats);
+
+                const button = document.createElement("button");
+
+                button.className = "book-btn";
+                button.textContent = "Book Now";
+                button.dataset.id = event._id;
+
+                if (event.availableSeats <= 0) {
+                    button.disabled = true;
+                    button.textContent = "Fully Booked";
+                }
+
+                card.append(title, description, info, button);
+
+                eventList.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            eventList.innerHTML =
+                "<p>Unable to load events. Please try again.</p>";
+
+        }
+
+    }
+
+    async function bookEvent(eventId) {
+
+        if (!confirm("Do you want to book this event?")) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                `${API}/book/${eventId}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: "Bearer " + token
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                alert(data.message || "Event booking failed.");
+                return;
+            }
+
+            alert(data.message || "Event booked successfully!");
+
+            await loadEvents();
+            await loadMyBookings();
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Unable to book the event. Please try again.");
+
+        }
+
+    }
+
+    document.getElementById("eventList").addEventListener(
+        "click",
+        function(event) {
+
+            if (!event.target.classList.contains("book-btn")) {
+                return;
+            }
+
+            bookEvent(event.target.dataset.id);
+
+        }
+    );
+
+    async function loadMyBookings() {
+
+        const output = document.getElementById("myBookings");
+
+        try {
+
+            const response = await fetch(
+                `${API}/my-bookings`,
+                {
+                    headers: {
+                        Authorization: "Bearer " + token
+                    }
+                }
+            );
+
+            const bookings = await response.json();
+
+            if (!response.ok) {
+                throw new Error(bookings.message || "Unable to load bookings");
+            }
+
+            output.innerHTML = "";
+
+            if (!bookings.length) {
+
+                output.textContent =
+                    "You have not booked any events yet.";
+
+                return;
+            }
+
+            bookings.forEach(booking => {
+
+                const item = document.createElement("div");
+
+                item.className = "booking-item";
+
+                const eventTitle =
+                    booking.event?.title || "Event";
+
+                const eventDate =
+                    booking.event?.date
+                        ? formatDate(booking.event.date)
+                        : "Date not available";
+
+                item.textContent =
+                    eventTitle + " - " + eventDate + " - Booking Confirmed";
+
+                output.appendChild(item);
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            output.textContent =
+                "Unable to load your bookings.";
+
+        }
+
+    }
+
+    loadEvents();
+    loadMyBookings();
+
+</script>
+
+</body>
+</html>

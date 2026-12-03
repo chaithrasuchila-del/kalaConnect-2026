@@ -1,0 +1,1958 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Classes | KalaConnect</title>
+
+    <!-- LOGIN PROTECTION -->
+    <script>
+        function checkLogin() {
+            const email = localStorage.getItem("kalaConnectLoggedIn");
+            const token = localStorage.getItem("kalaConnectToken");
+
+            if (!email || !token) {
+                window.location.replace("login.html");
+            }
+        }
+
+        checkLogin();
+        window.addEventListener("pageshow", checkLogin);
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #fbf7ef;
+            color: #35152f;
+            font-family: Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .classes-header {
+            background: #21131f;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: #e5bd88;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .classes-header nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .classes-header nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .classes-header nav a:hover {
+            color: #e5bd88;
+        }
+
+        .logout-btn {
+            background: #e5bd88;
+            color: #21131f;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #741b43;
+        }
+
+        /* NOTIFICATION BELL */
+
+        #notificationBell {
+            background: transparent;
+            color: white;
+            border: 1px solid #e5bd88;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #notificationBell:hover {
+            background: #e5bd88;
+            color: #21131f;
+        }
+
+        #notificationCount {
+            background: #e5bd88;
+            color: #21131f;
+            border-radius: 50%;
+            padding: 3px 7px;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        /* NOTIFICATION PANEL */
+
+        .notification-section {
+            display: none;
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(53, 21, 47, 0.1);
+        }
+
+        .notification-section h2 {
+            margin-top: 0;
+        }
+
+        .notification-item {
+            background: #fbf7ef;
+            border-left: 4px solid #e5bd88;
+            padding: 14px;
+            border-radius: 7px;
+            margin: 12px 0;
+        }
+
+        .notification-item.unread {
+            border-left-color: #741b43;
+            background: #f8edf2;
+        }
+
+        .notification-item p {
+            margin: 7px 0;
+            line-height: 1.5;
+        }
+
+        .notification-item small {
+            color: #705d6b;
+        }
+
+        .read-btn {
+            background: #741b43;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .read-btn:hover {
+            background: #541332;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #705d6b;
+            line-height: 1.6;
+        }
+
+        /* EXPLORE ALL CLASSES BUTTON */
+
+        #exploreAllClasses {
+            display: none;
+            background: #741b43;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #exploreAllClasses:hover {
+            background: #541332;
+        }
+
+        /* CLASS GRID */
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .class-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(53, 21, 47, 0.1);
+            border: 1px solid #f0e5eb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .class-card img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .class-card h2 {
+            margin: 8px 0;
+        }
+
+        .class-card > p {
+            color: #705d6b;
+            line-height: 1.6;
+        }
+
+        .class-details {
+            margin: 10px 0 22px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .class-details p {
+            margin: 9px 0;
+        }
+
+        /* WHATSAPP ICON */
+
+        .whatsapp-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            margin-left: 10px;
+            background: #25D366;
+            border-radius: 50%;
+            text-decoration: none;
+            vertical-align: middle;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            transition: 0.2s ease;
+        }
+
+        .whatsapp-contact:hover {
+            background: #128C7E;
+            transform: scale(1.1);
+        }
+
+        .whatsapp-contact svg {
+            width: 23px;
+            height: 23px;
+            display: block;
+        }
+
+        /* CLASS SCHEDULE */
+
+        .schedule-details {
+            background: #fbf7ef;
+            border-left: 4px solid #e5bd88;
+            padding: 10px 12px;
+            border-radius: 5px;
+            margin: 12px 0;
+        }
+
+        .schedule-details p {
+            margin: 7px 0;
+        }
+
+        .meeting-status {
+            font-size: 13px;
+            color: #705d6b;
+        }
+
+        /* JOIN CLASS BUTTON */
+
+        .join-class {
+            width: 100%;
+            margin-top: auto;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #741b43;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .join-class:hover {
+            background: #541332;
+        }
+
+        .join-class:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* PAYMENT SECTION */
+
+        .payment-section {
+            background: #fbf7ef;
+            border: 1px solid #e5bd88;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 18px;
+        }
+
+        .payment-section h3 {
+            margin-top: 0;
+            color: #35152f;
+        }
+
+        .payment-section p {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .payment-section input {
+            width: 100%;
+            padding: 11px;
+            margin: 10px 0;
+            border: 1px solid #cbb9c5;
+            border-radius: 6px;
+        }
+
+        .payment-section button {
+            background: #741b43;
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px 3px 5px 0;
+        }
+
+        .payment-section button:hover {
+            background: #541332;
+        }
+
+        .payment-section button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .payment-status {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* JOINED CLASSES */
+
+        .joined-section {
+            margin-top: 35px;
+            padding: 24px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(53, 21, 47, 0.08);
+        }
+
+        .joined-section h2 {
+            margin-top: 0;
+        }
+
+        #joinedClasses {
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #21131f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 800px) {
+            .class-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .class-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 29px;
+            }
+
+            .classes-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="classes-header">
+
+        <a href="index.html" class="logo">🎭 KalaConnect</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="profile.html">My Profile</a>
+            <a href="login.html">Login</a>
+            <a href="attendance.html">Attendance</a>
+
+            <button
+                type="button"
+                onclick="showNotifications()"
+                id="notificationBell">
+
+                🔔 Notifications
+                <span id="notificationCount">0</span>
+
+            </button>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-btn">
+                Logout
+            </button>
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- NOTIFICATION PANEL -->
+
+        <section
+            class="notification-section"
+            id="notificationBox">
+
+            <h2>My Notifications</h2>
+
+            <div id="notificationList">
+                Loading notifications...
+            </div>
+
+        </section>
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <h1>Explore Our Classes</h1>
+
+            <p>
+                Discover your talents, learn new skills, and connect
+                with instructors through KalaConnect.
+            </p>
+
+            <div id="classNavigation" style="margin-top: 18px;">
+
+                <a href="classes.html" id="exploreAllClasses">
+                    Explore All Classes
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CLASSES -->
+
+        <section class="class-grid" id="classGrid">
+            <p>Loading classes...</p>
+        </section>
+
+        <!-- JOINED CLASSES -->
+
+        <section class="joined-section">
+
+            <h2>My Joined Classes</h2>
+
+            <p id="joinedClasses">
+                Checking your joined classes...
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        © 2026 KalaConnect | Learn, Create, Connect.
+    </footer>
+
+    <script>
+
+        let allClasses = [];
+        let allInstructors = [];
+        let studentPayments = [];
+
+        let joinedClassIds = new Set();
+        let selectedClassName = "";
+
+        let knownNotificationIds = new Set();
+        let notificationInitialized = false;
+        let notificationData = [];
+
+        // ========================================
+        // GET SELECTED CLASS FROM LOCAL STORAGE
+        // ========================================
+
+        function getSelectedClassName() {
+
+            const email = localStorage.getItem("kalaConnectLoggedIn");
+
+            const users = JSON.parse(
+                localStorage.getItem("kalaConnectUsers") || "[]"
+            );
+
+            const user = users.find(item => item.email === email);
+
+            return user?.selectedClass || "";
+
+        }
+
+        // ========================================
+        // NORMALIZE CLASS NAME
+        // ========================================
+
+        function normalizeClassName(name) {
+
+            return String(name || "")
+                .trim()
+                .toLowerCase()
+                .replace(/\s+class$/i, "");
+
+        }
+
+        // ========================================
+        // CHECK CLASS ACCESS
+        // ========================================
+
+        function canOpenClass(classItem) {
+
+            const isSelectedClass =
+                normalizeClassName(classItem.name) ===
+                normalizeClassName(selectedClassName);
+
+            const isJoinedClass = joinedClassIds.has(
+                String(classItem._id)
+            );
+
+            return isSelectedClass || isJoinedClass;
+
+        }
+
+        // ========================================
+        // LOGOUT
+        // ========================================
+
+        document.getElementById("logoutButton").addEventListener(
+            "click",
+            function() {
+
+                const confirmLogout = confirm(
+                    "Are you sure you want to logout?"
+                );
+
+                if (!confirmLogout) {
+                    return;
+                }
+
+                localStorage.removeItem("kalaConnectLoggedIn");
+                localStorage.removeItem("kalaConnectToken");
+
+                alert("You have logged out successfully!");
+
+                window.location.replace("login.html");
+
+            }
+        );
+
+        // ========================================
+        // LOAD INSTRUCTOR CONTACT DETAILS
+        // ========================================
+
+        async function loadInstructorContacts() {
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:5000/api/instructors"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load instructors");
+                }
+
+                allInstructors = await response.json();
+
+            } catch (error) {
+
+                console.error("Instructor contact error:", error);
+                allInstructors = [];
+
+            }
+        }
+
+        // ========================================
+        // GET INSTRUCTOR PHONE NUMBER
+        // ========================================
+
+        function getInstructorPhone(classItem) {
+
+            const instructorObject =
+                classItem.instructor &&
+                typeof classItem.instructor === "object"
+                    ? classItem.instructor
+                    : null;
+
+            if (instructorObject?.phone) {
+                return instructorObject.phone;
+            }
+
+            const instructorId = instructorObject
+                ? instructorObject._id
+                : classItem.instructor;
+
+            const instructor = allInstructors.find(item => {
+
+                const userId = item.user?._id || item.user;
+
+                return (
+                    String(item._id) === String(instructorId) ||
+                    String(userId) === String(instructorId)
+                );
+
+            });
+
+            return instructor?.phone || "";
+
+        }
+
+        // ========================================
+        // FIND INSTRUCTOR PAYMENT DETAILS
+        // ========================================
+
+        function getInstructorProfile(classItem) {
+
+            const instructorObject =
+                classItem.instructor &&
+                typeof classItem.instructor === "object"
+                    ? classItem.instructor
+                    : null;
+
+            const instructorId = instructorObject
+                ? instructorObject._id
+                : classItem.instructor;
+
+            // First try matching the instructor profile ID
+            let instructor = allInstructors.find(item =>
+                String(item._id) === String(instructorId)
+            );
+
+            if (instructor) {
+                return instructor;
+            }
+
+            // Then try matching the instructor's User ID
+            instructor = allInstructors.find(item => {
+
+                const userId = item.user?._id || item.user;
+
+                return String(userId) === String(instructorId);
+
+            });
+
+            return instructor || instructorObject || null;
+
+        }
+
+        // ========================================
+        // LOAD STUDENT PAYMENT HISTORY
+        // ========================================
+
+        async function loadStudentPayments() {
+
+            const token = localStorage.getItem("kalaConnectToken");
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:5000/api/payments/my-payments",
+                    {
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load payments");
+                }
+
+                studentPayments = await response.json();
+
+            } catch (error) {
+
+                console.error("Payment history error:", error);
+                studentPayments = [];
+
+            }
+        }
+
+        // ========================================
+        // CREATE PAYMENT SECTION
+        // ========================================
+
+        function createPaymentSection(classItem) {
+
+            // Payment is displayed only for registered classes
+            if (!joinedClassIds.has(String(classItem._id))) {
+                return null;
+            }
+
+            const instructor = getInstructorProfile(classItem);
+
+            const section = document.createElement("div");
+            section.className = "payment-section";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Class Payment";
+
+            section.appendChild(heading);
+
+            if (!instructor) {
+
+                const message = document.createElement("p");
+                message.textContent =
+                    "Instructor payment details are unavailable.";
+
+                section.appendChild(message);
+
+                return section;
+            }
+
+            const fee = Number(instructor.classFee);
+            const upiId = instructor.upiId || "";
+
+            const feeText = document.createElement("p");
+
+            feeText.textContent =
+                "Class Fee: " +
+                (
+                    Number.isFinite(fee) && fee > 0
+                        ? "₹" + fee
+                        : "Not available"
+                );
+
+            section.appendChild(feeText);
+
+            const upiText = document.createElement("p");
+
+            upiText.textContent =
+                "Instructor UPI ID: " +
+                (upiId || "Not available");
+
+            section.appendChild(upiText);
+
+            // COPY UPI ID BUTTON
+
+            if (upiId) {
+
+                const copyButton = document.createElement("button");
+
+                copyButton.type = "button";
+                copyButton.textContent = "Copy UPI ID";
+
+                copyButton.addEventListener("click", async function() {
+
+                    try {
+
+                        await navigator.clipboard.writeText(upiId);
+
+                        alert("UPI ID copied successfully!");
+
+                    } catch (error) {
+
+                        alert(
+                            "Unable to copy UPI ID. Please copy it manually."
+                        );
+
+                    }
+
+                });
+
+                section.appendChild(copyButton);
+
+            }
+
+            // CHECK EXISTING PAYMENT
+
+            const existingPayment = studentPayments.find(payment => {
+
+                const paymentClassId =
+                    payment.class?._id || payment.class;
+
+                return String(paymentClassId) === String(classItem._id);
+
+            });
+
+            if (existingPayment) {
+
+                const status = document.createElement("p");
+
+                status.className = "payment-status";
+
+                status.textContent =
+                    "Payment Status: " + existingPayment.status;
+
+                section.appendChild(status);
+
+                if (existingPayment.status === "Pending") {
+
+                    const message = document.createElement("p");
+
+                    message.textContent =
+                        "Your payment is waiting for admin verification.";
+
+                    section.appendChild(message);
+
+                }
+
+                if (existingPayment.status === "Approved") {
+
+                    const message = document.createElement("p");
+
+                    message.textContent =
+                        "Your payment has been approved.";
+
+                    section.appendChild(message);
+
+                }
+
+                if (existingPayment.status === "Rejected") {
+
+                    const message = document.createElement("p");
+
+                    message.textContent =
+                        "Your previous payment was rejected. You can submit a new transaction ID.";
+
+                    section.appendChild(message);
+
+                    if (upiId && Number.isFinite(fee) && fee > 0) {
+                        addTransactionForm(section, classItem);
+                    }
+
+                }
+
+                return section;
+
+            }
+
+            // CHECK PAYMENT DETAILS
+
+            if (!upiId || !Number.isFinite(fee) || fee <= 0) {
+
+                const message = document.createElement("p");
+
+                message.textContent =
+                    "Payment details are not ready yet. Please contact your instructor.";
+
+                section.appendChild(message);
+
+                return section;
+
+            }
+
+            addTransactionForm(section, classItem);
+
+            return section;
+
+        }
+
+        // ========================================
+        // ADD TRANSACTION ID FORM
+        // ========================================
+
+        function addTransactionForm(section, classItem) {
+
+            const label = document.createElement("label");
+
+            label.textContent = "Enter UPI Transaction ID";
+
+            const input = document.createElement("input");
+
+            input.type = "text";
+            input.placeholder = "Enter transaction ID";
+            input.id = "transaction-" + classItem._id;
+
+            const submitButton = document.createElement("button");
+
+            submitButton.type = "button";
+            submitButton.textContent = "Submit Payment Details";
+
+            submitButton.addEventListener("click", function() {
+
+                submitPayment(
+                    classItem._id,
+                    input,
+                    submitButton
+                );
+
+            });
+
+            section.append(label, input, submitButton);
+
+        }
+
+        // ========================================
+        // SUBMIT PAYMENT DETAILS
+        // ========================================
+
+        async function submitPayment(classId, input, button) {
+
+            const transactionId = input.value.trim();
+
+            if (!transactionId) {
+
+                alert("Please enter your UPI transaction ID.");
+
+                return;
+            }
+
+            const token = localStorage.getItem("kalaConnectToken");
+
+            button.disabled = true;
+            button.textContent = "Submitting...";
+
+            try {
+
+                const response = await fetch(
+                    `http://localhost:5000/api/payments/submit/${classId}`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: "Bearer " + token
+                        },
+
+                        body: JSON.stringify({
+                            transactionId: transactionId
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message || "Payment submission failed."
+                    );
+
+                    return;
+                }
+
+                alert(data.message);
+
+                await loadStudentPayments();
+
+                await loadClasses();
+
+            } catch (error) {
+
+                console.error("Payment submission error:", error);
+
+                alert(
+                    "Unable to submit payment. Please try again."
+                );
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Submit Payment Details";
+
+            }
+
+        }
+
+        // ========================================
+        // CREATE WHATSAPP BUTTON
+        // ========================================
+
+        function createWhatsAppButton(phone, instructorName) {
+
+            if (!phone) {
+                return null;
+            }
+
+            let number = String(phone).replace(/\D/g, "");
+
+            if (number.length === 10) {
+                number = "91" + number;
+            } else if (
+                number.length === 11 &&
+                number.startsWith("0")
+            ) {
+                number = "91" + number.substring(1);
+            }
+
+            if (number.length < 11 || number.length > 15) {
+                return null;
+            }
+
+            const message = encodeURIComponent(
+                `Hello ${instructorName}, I am interested in joining your class through KalaConnect.`
+            );
+
+            const link = document.createElement("a");
+
+            link.href =
+                `https://web.whatsapp.com/send/?phone=${number}&text=${message}&type=phone_number&app_absent=0`;
+
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = "whatsapp-contact";
+            link.title = `Chat with ${instructorName} on WhatsApp`;
+
+            link.setAttribute(
+                "aria-label",
+                `WhatsApp ${instructorName}`
+            );
+
+            link.innerHTML = `
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path
+                        fill="white"
+                        d="M16 3C8.82 3 3 8.82 3 16c0 2.3.61 4.55 1.77 6.52L3 29l6.68-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Zm0 23.7c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.96 1.03 1.06-3.86-.27-.42A10.65 10.65 0 1 1 16 26.7Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.73.16-.22.32-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.33-.16-1.38-.51-2.63-1.62-.97-.86-1.62-1.92-1.81-2.25-.19-.32-.02-.49.14-.65.15-.14.32-.38.49-.57.16-.19.21-.33.32-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.58 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38Z"
+                    />
+                </svg>
+            `;
+
+            return link;
+
+        }
+
+        // ========================================
+        // FORMAT TIME
+        // ========================================
+
+        function formatTime(time) {
+
+            if (!time) {
+                return "Not scheduled yet";
+            }
+
+            const parts = time.split(":");
+
+            if (parts.length !== 2) {
+                return time;
+            }
+
+            let hours = Number(parts[0]);
+            const minutes = parts[1];
+
+            const period = hours >= 12 ? "PM" : "AM";
+
+            hours = hours % 12 || 12;
+
+            return `${String(hours).padStart(2, "0")}:${minutes} ${period}`;
+
+        }
+
+        // ========================================
+        // FORMAT DATE
+        // ========================================
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Not scheduled yet";
+            }
+
+            const date = new Date(dateValue);
+
+            if (isNaN(date.getTime())) {
+                return "Not scheduled yet";
+            }
+
+            return date.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC"
+            });
+
+        }
+
+        // ========================================
+        // LOAD CLASSES FROM MONGODB
+        // ========================================
+
+        async function loadClasses() {
+
+            const classGrid = document.getElementById("classGrid");
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:5000/api/classes"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load classes");
+                }
+
+                allClasses = await response.json();
+
+                classGrid.innerHTML = "";
+
+                if (!allClasses.length) {
+
+                    classGrid.textContent = "No classes available.";
+
+                    return;
+                }
+
+                // GET SELECTED CLASS FROM URL
+
+                const urlParams = new URLSearchParams(window.location.search);
+
+                const requestedClass = urlParams.get("class");
+
+                // GET STUDENT'S REGISTERED CLASS
+
+                selectedClassName = getSelectedClassName();
+
+                // FIND SELECTED CLASS
+
+                const matchingClasses = requestedClass
+                    ? allClasses.filter(classItem =>
+                        normalizeClassName(classItem.name) ===
+                        normalizeClassName(requestedClass)
+                    )
+                    : allClasses;
+
+                // SHOW SELECTED CLASS OR ALL CLASSES
+
+                const classesToDisplay = matchingClasses.length
+                    ? matchingClasses
+                    : allClasses;
+
+                // UPDATE HEADING
+
+                const pageHeading =
+                    document.querySelector(".page-heading h1");
+
+                const exploreAllButton =
+                    document.getElementById("exploreAllClasses");
+
+                if (requestedClass && matchingClasses.length > 0) {
+
+                    pageHeading.textContent =
+                        "Your Selected Class: " + matchingClasses[0].name;
+
+                    exploreAllButton.style.display = "inline-block";
+
+                } else {
+
+                    pageHeading.textContent = "Explore Our Classes";
+
+                    exploreAllButton.style.display = "none";
+
+                    if (requestedClass) {
+                        console.warn(
+                            "Selected class was not found:",
+                            requestedClass
+                        );
+                    }
+                }
+
+                // DISPLAY CLASS CARDS
+
+                classesToDisplay.forEach(classItem => {
+
+                    let image = "craft.png";
+
+                    if (
+                        normalizeClassName(classItem.name) ===
+                        "bharatanatyam"
+                    ) {
+                        image = "dance.png";
+                    }
+
+                    if (
+                        normalizeClassName(classItem.name) ===
+                        "singing"
+                    ) {
+                        image = "singing.png";
+                    }
+
+                    const card = document.createElement("article");
+
+                    card.className = "class-card";
+
+                    const img = document.createElement("img");
+
+                    img.src = image;
+                    img.className = "art-icon";
+                    img.alt = classItem.name;
+
+                    const heading = document.createElement("h2");
+
+                    heading.textContent = classItem.name;
+
+                    const description = document.createElement("p");
+
+                    description.textContent = classItem.description;
+
+                    const details = document.createElement("div");
+
+                    details.className = "class-details";
+
+                    // INSTRUCTOR NAME AND WHATSAPP
+
+                    const instructor = document.createElement("p");
+
+                    const instructorLabel = document.createElement("strong");
+
+                    instructorLabel.textContent = "Instructor: ";
+
+                    instructor.appendChild(instructorLabel);
+
+                    const instructorName =
+                        classItem.instructorName || "Not assigned";
+
+                    instructor.appendChild(
+                        document.createTextNode(instructorName)
+                    );
+
+                    const instructorPhone = getInstructorPhone(classItem);
+
+                    const whatsappButton = createWhatsAppButton(
+                        instructorPhone,
+                        instructorName
+                    );
+
+                    if (whatsappButton) {
+                        instructor.appendChild(whatsappButton);
+                    }
+
+                    details.appendChild(instructor);
+
+                    // CLASS SCHEDULE
+
+                    const schedule = document.createElement("div");
+
+                    schedule.className = "schedule-details";
+
+                    const dateInfo = document.createElement("p");
+
+                    dateInfo.innerHTML = "<strong>Class Date:</strong> ";
+
+                    dateInfo.appendChild(
+                        document.createTextNode(
+                            formatDate(classItem.classDate)
+                        )
+                    );
+
+                    schedule.appendChild(dateInfo);
+
+                    const startInfo = document.createElement("p");
+
+                    startInfo.innerHTML = "<strong>Start Time:</strong> ";
+
+                    startInfo.appendChild(
+                        document.createTextNode(
+                            formatTime(classItem.startTime)
+                        )
+                    );
+
+                    schedule.appendChild(startInfo);
+
+                    const endInfo = document.createElement("p");
+
+                    endInfo.innerHTML = "<strong>End Time:</strong> ";
+
+                    endInfo.appendChild(
+                        document.createTextNode(
+                            formatTime(classItem.endTime)
+                        )
+                    );
+
+                    schedule.appendChild(endInfo);
+
+                    details.appendChild(schedule);
+
+                    // MEETING STATUS
+
+                    const meetingStatus = document.createElement("p");
+
+                    meetingStatus.className = "meeting-status";
+
+                    meetingStatus.textContent = classItem.meetingLink
+                        ? "Meeting link available"
+                        : "Meeting link not added yet";
+
+                    // JOIN OR OPEN CLASS BUTTON
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className = "join-class";
+
+                    button.dataset.id = classItem._id;
+
+                    button.textContent = canOpenClass(classItem)
+                        ? "Open Class"
+                        : "Join Class";
+
+                    // PAYMENT SECTION
+
+                    const paymentSection =
+                        createPaymentSection(classItem);
+
+                    // ADD ELEMENTS TO CLASS CARD
+
+                    card.append(
+                        img,
+                        heading,
+                        description,
+                        details,
+                        meetingStatus,
+                        button
+                    );
+
+                    if (paymentSection) {
+                        card.appendChild(paymentSection);
+                    }
+
+                    classGrid.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                classGrid.textContent = "Unable to load classes.";
+
+                console.error("Class loading error:", error);
+
+            }
+        }
+
+        // ========================================
+        // DISPLAY JOINED CLASSES
+        // ========================================
+
+        async function showJoinedClasses() {
+
+            const output = document.getElementById("joinedClasses");
+
+            const token = localStorage.getItem("kalaConnectToken");
+
+            joinedClassIds.clear();
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:5000/api/classes/my-registrations",
+                    {
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    output.textContent =
+                        data.message || "Unable to load registrations.";
+
+                    return;
+                }
+
+                if (!Array.isArray(data) || !data.length) {
+
+                    output.textContent =
+                        "You have not joined any additional classes yet.";
+
+                    return;
+                }
+
+                output.innerHTML = "";
+
+                data.forEach(registration => {
+
+                    const classId =
+                        registration.class?._id || registration.class;
+
+                    if (classId) {
+                        joinedClassIds.add(String(classId));
+                    }
+
+                    const paragraph = document.createElement("p");
+
+                    paragraph.textContent =
+                        registration.class?.name || "Class";
+
+                    output.appendChild(paragraph);
+
+                });
+
+            } catch (error) {
+
+                console.error("Joined classes error:", error);
+
+                output.textContent =
+                    "Unable to load joined classes.";
+
+            }
+        }
+
+        // ========================================
+        // LOAD STUDENT NOTIFICATIONS
+        // ========================================
+
+        async function loadNotifications(showBrowserPopup = false) {
+
+            const token = localStorage.getItem("kalaConnectToken");
+
+            if (!token) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:5000/api/notifications/my-notifications",
+                    {
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to load notifications"
+                    );
+
+                }
+
+                notificationData = data;
+
+                data.forEach(notification => {
+
+                    const notificationId = notification._id;
+
+                    if (
+                        notificationInitialized &&
+                        showBrowserPopup &&
+                        !knownNotificationIds.has(notificationId)
+                    ) {
+                        showBrowserNotification(notification);
+                    }
+
+                    knownNotificationIds.add(notificationId);
+
+                });
+
+                notificationInitialized = true;
+
+                const unreadCount = data.filter(
+                    notification => !notification.isRead
+                ).length;
+
+                document.getElementById("notificationCount").textContent =
+                    unreadCount;
+
+                displayNotifications(data);
+
+            } catch (error) {
+
+                console.error("Notification error:", error);
+
+                document.getElementById("notificationList").textContent =
+                    "Unable to load notifications.";
+
+            }
+        }
+
+        // ========================================
+        // DISPLAY NOTIFICATIONS
+        // ========================================
+
+        function displayNotifications(data) {
+
+            const list = document.getElementById("notificationList");
+
+            list.innerHTML = "";
+
+            if (!data.length) {
+
+                list.textContent = "You have no notifications yet.";
+
+                return;
+            }
+
+            data.forEach(notification => {
+
+                const item = document.createElement("div");
+
+                item.className = notification.isRead
+                    ? "notification-item"
+                    : "notification-item unread";
+
+                const title = document.createElement("h3");
+
+                title.textContent = notification.title;
+
+                const message = document.createElement("p");
+
+                message.textContent = notification.message;
+
+                const date = document.createElement("small");
+
+                date.textContent =
+                    new Date(notification.createdAt).toLocaleString("en-IN");
+
+                item.append(title, message, date);
+
+                if (!notification.isRead) {
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className = "read-btn";
+
+                    button.textContent = "Mark as Read";
+
+                    button.addEventListener("click", function() {
+
+                        markAsRead(notification._id);
+
+                    });
+
+                    item.appendChild(button);
+
+                } else {
+
+                    const readText = document.createElement("p");
+
+                    readText.textContent = "Read";
+
+                    item.appendChild(readText);
+
+                }
+
+                list.appendChild(item);
+
+            });
+        }
+
+        // ========================================
+        // MARK NOTIFICATION AS READ
+        // ========================================
+
+        async function markAsRead(notificationId) {
+
+            const token = localStorage.getItem("kalaConnectToken");
+
+            try {
+
+                const response = await fetch(
+                    `http://localhost:5000/api/notifications/read/${notificationId}`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    alert(
+                        data.message || "Unable to update notification."
+                    );
+
+                    return;
+                }
+
+                await loadNotifications(false);
+
+            } catch (error) {
+
+                console.error("Mark notification error:", error);
+
+                alert("Unable to mark notification as read.");
+
+            }
+        }
+
+        // ========================================
+        // SHOW NOTIFICATION PANEL
+        // ========================================
+
+        async function showNotifications() {
+
+            const box = document.getElementById("notificationBox");
+
+            if (box.style.display === "block") {
+
+                box.style.display = "none";
+
+                return;
+            }
+
+            box.style.display = "block";
+
+            if (!("Notification" in window)) {
+
+                alert(
+                    "Your browser does not support desktop notifications."
+                );
+
+            } else if (Notification.permission === "default") {
+
+                const permission =
+                    await Notification.requestPermission();
+
+                if (permission === "granted") {
+
+                    alert("Desktop notifications enabled!");
+
+                } else {
+
+                    alert(
+                        "Please allow notifications in browser settings."
+                    );
+
+                }
+
+            } else if (Notification.permission === "denied") {
+
+                alert(
+                    "Notifications are blocked. Allow them in browser site settings."
+                );
+
+            }
+
+            await loadNotifications(false);
+
+        }
+
+        // ========================================
+        // BROWSER DESKTOP POPUP NOTIFICATION
+        // ========================================
+
+        function showBrowserNotification(notification) {
+
+            if (!("Notification" in window)) {
+                return;
+            }
+
+            if (Notification.permission !== "granted") {
+                console.log("Browser notification permission not granted.");
+                return;
+            }
+
+            const popup = new Notification(
+                "KalaConnect - " + notification.title,
+                {
+                    body: notification.message,
+                    icon: "dance.png",
+                    tag: notification._id,
+                    requireInteraction: true
+                }
+            );
+
+            popup.onclick = function() {
+
+                window.focus();
+
+                document.getElementById("notificationBox").style.display =
+                    "block";
+
+                popup.close();
+
+            };
+        }
+
+        // ========================================
+        // INITIAL NOTIFICATION LOAD
+        // ========================================
+
+        loadNotifications(false);
+
+        setInterval(function() {
+
+            loadNotifications(true);
+
+        }, 5000);
+
+        // ========================================
+        // STUDENT JOIN OR OPEN CLASS BUTTON
+        // ========================================
+
+        document.getElementById("classGrid").addEventListener(
+            "click",
+            async function(event) {
+
+                const button = event.target.closest(".join-class");
+
+                if (!button) {
+                    return;
+                }
+
+                const token = localStorage.getItem("kalaConnectToken");
+
+                if (!token) {
+
+                    alert("Please login first.");
+
+                    window.location.href = "login.html";
+
+                    return;
+                }
+
+                const classId = button.dataset.id;
+
+                const selectedClass = allClasses.find(
+                    item => item._id === classId
+                );
+
+                if (!selectedClass) {
+
+                    alert("Class not found.");
+
+                    return;
+                }
+
+                // CHECK WHETHER STUDENT CAN OPEN THIS CLASS
+
+                if (canOpenClass(selectedClass)) {
+
+                    if (!selectedClass.meetingLink) {
+
+                        alert(
+                            "The instructor has not added a meeting link yet."
+                        );
+
+                        return;
+                    }
+
+                    try {
+
+                        const url = new URL(selectedClass.meetingLink);
+
+                        if (
+                            url.protocol === "https:" ||
+                            url.protocol === "http:"
+                        ) {
+
+                            window.open(
+                                url.href,
+                                "_blank",
+                                "noopener,noreferrer"
+                            );
+
+                        } else {
+
+                            alert("Invalid meeting link.");
+
+                        }
+
+                    } catch (error) {
+
+                        alert("The meeting link is invalid.");
+
+                    }
+
+                    return;
+                }
+
+                // REGISTER STUDENT FOR A NEW CLASS
+
+                const originalButtonText = button.textContent;
+
+                button.disabled = true;
+
+                button.textContent = "Registering...";
+
+                try {
+
+                    const response = await fetch(
+                        `http://localhost:5000/api/classes/register/${classId}`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: "Bearer " + token
+                            }
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+
+                        alert(data.message || "Registration failed.");
+
+                        return;
+                    }
+
+                    alert(
+                        data.message || "Class registration successful!"
+                    );
+
+                    // REFRESH JOINED CLASSES
+
+                    await showJoinedClasses();
+
+                    // REFRESH CLASS CARDS AND PAYMENT SECTION
+
+                    await loadClasses();
+
+                    // OPEN MEETING LINK AFTER REGISTRATION
+
+                    if (selectedClass.meetingLink) {
+
+                        try {
+
+                            const url = new URL(selectedClass.meetingLink);
+
+                            if (
+                                url.protocol === "https:" ||
+                                url.protocol === "http:"
+                            ) {
+
+                                window.open(
+                                    url.href,
+                                    "_blank",
+                                    "noopener,noreferrer"
+                                );
+
+                            } else {
+
+                                alert("Invalid meeting link.");
+
+                            }
+
+                        } catch (error) {
+
+                            alert("The meeting link is invalid.");
+
+                        }
+
+                    } else {
+
+                        alert(
+                            "The instructor has not added a meeting link yet."
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Registration error:", error);
+
+                    alert("Unable to register. Please try again.");
+
+                } finally {
+
+                    if (button.isConnected) {
+
+                        button.disabled = false;
+
+                        button.textContent = originalButtonText;
+
+                    }
+
+                }
+
+            }
+        );
+
+        // ========================================
+        // INITIAL PAGE LOAD
+        // ========================================
+
+        async function initializeClassesPage() {
+
+            selectedClassName = getSelectedClassName();
+
+            await loadInstructorContacts();
+
+            // LOAD REGISTRATIONS FIRST
+
+            await showJoinedClasses();
+
+            // LOAD PAYMENT HISTORY
+
+            await loadStudentPayments();
+
+            // DISPLAY CLASSES AND PAYMENT SECTIONS
+
+            await loadClasses();
+
+        }
+
+        initializeClassesPage();
+
+    </script>
+
+</body>
+</html>

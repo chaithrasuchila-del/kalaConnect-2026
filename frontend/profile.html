@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Profile | KalaConnect</title>
+
+  <!-- LOGIN PROTECTION -->
+  <script>
+    function checkLogin() {
+      const email = localStorage.getItem("kalaConnectLoggedIn");
+      const token = localStorage.getItem("kalaConnectToken");
+
+      if (!email || !token) {
+        window.location.replace("login.html");
+      }
+    }
+
+    checkLogin();
+
+    window.addEventListener("pageshow", checkLogin);
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .profile-card {
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #c084fc;
+      margin: 15px auto;
+    }
+
+    #editForm input {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin: 10px 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <a class="logo" href="index.html">🎭 KalaConnect</a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="classes.html">Classes</a>
+      <a href="profile.html">My Profile</a>
+    </nav>
+  </header>
+
+  <main class="form-card profile-card">
+
+    <!-- PROFILE DETAILS -->
+    <div id="profile">
+
+      <h1>My Profile</h1>
+
+      <img
+        id="profilePhoto"
+        class="profile-image"
+        src="https://placehold.co/120x120?text=Photo"
+        alt="Profile photo">
+
+      <h2 id="profileName">Your Name</h2>
+
+      <p>Email: <span id="profileEmail">Not provided</span></p>
+
+      <p>Phone: <span id="profilePhone">Not provided</span></p>
+
+      <p>City: <span id="profileCity">Not provided</span></p>
+
+      <button class="btn" type="button" onclick="editProfile()">
+        Edit Profile
+      </button>
+
+      <button class="btn btn-outline" type="button" onclick="logout()">
+        Logout
+      </button>
+
+    </div>
+
+    <!-- EDIT FORM -->
+    <form id="editForm" hidden>
+
+      <h2>Edit Profile</h2>
+
+      <input
+        id="newName"
+        type="text"
+        placeholder="Full Name"
+        required>
+
+      <input
+        id="newEmail"
+        type="email"
+        placeholder="Email Address"
+        required>
+
+      <input
+        id="newPhone"
+        type="tel"
+        placeholder="Phone Number"
+        required>
+
+      <input
+        id="newCity"
+        type="text"
+        placeholder="City"
+        required>
+
+      <label for="newPhoto">
+        Profile Photo (maximum 500 KB)
+      </label>
+
+      <input
+        id="newPhoto"
+        type="file"
+        accept="image/*">
+
+      <button class="btn" type="submit">
+        Save Changes
+      </button>
+
+      <button
+        class="btn btn-outline"
+        type="button"
+        onclick="cancelEdit()">
+        Cancel
+      </button>
+
+    </form>
+
+  </main>
+
+  <footer>© 2026 KalaConnect</footer>
+
+  <script>
+
+    const profile = document.getElementById("profile");
+    const editForm = document.getElementById("editForm");
+
+    const defaultPhoto =
+      "https://placehold.co/120x120?text=Photo";
+
+    // ========================================
+    // LOAD SAVED PROFILE INFORMATION
+    // ========================================
+
+    let data = {};
+
+    try {
+      data = JSON.parse(
+        localStorage.getItem("kalaProfile") || "{}"
+      );
+    } catch (error) {
+      data = {};
+    }
+
+    let selectedPhoto = data.photo || defaultPhoto;
+
+    // ========================================
+    // DISPLAY PROFILE INFORMATION
+    // ========================================
+
+    function showProfile() {
+
+      document.getElementById("profileName").textContent =
+        data.name || "Your Name";
+
+      document.getElementById("profileEmail").textContent =
+        data.email || "Not provided";
+
+      document.getElementById("profilePhone").textContent =
+        data.phone || "Not provided";
+
+      document.getElementById("profileCity").textContent =
+        data.city || "Not provided";
+
+      document.getElementById("profilePhoto").src =
+        selectedPhoto;
+
+    }
+
+    // ========================================
+    // OPEN EDIT FORM
+    // ========================================
+
+    function editProfile() {
+
+      document.getElementById("newName").value =
+        data.name || "";
+
+      document.getElementById("newEmail").value =
+        data.email || "";
+
+      document.getElementById("newPhone").value =
+        data.phone || "";
+
+      document.getElementById("newCity").value =
+        data.city || "";
+
+      document.getElementById("newPhoto").value = "";
+
+      selectedPhoto = data.photo || defaultPhoto;
+
+      profile.hidden = true;
+      editForm.hidden = false;
+
+    }
+
+    // ========================================
+    // SELECT AND PREVIEW PHOTO
+    // ========================================
+
+    document.getElementById("newPhoto").onchange = function () {
+
+      const file = this.files[0];
+
+      if (!file) return;
+
+      if (
+        !file.type.startsWith("image/") ||
+        file.size > 500 * 1024
+      ) {
+
+        alert("Select an image smaller than 500 KB.");
+
+        this.value = "";
+
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function () {
+        selectedPhoto = reader.result;
+      };
+
+      reader.readAsDataURL(file);
+
+    };
+
+    // ========================================
+    // SAVE PROFILE CHANGES
+    // ========================================
+
+    editForm.onsubmit = function (event) {
+
+      event.preventDefault();
+
+      data.name =
+        document.getElementById("newName").value.trim();
+
+      data.email =
+        document.getElementById("newEmail").value.trim();
+
+      data.phone =
+        document.getElementById("newPhone").value.trim();
+
+      data.city =
+        document.getElementById("newCity").value.trim();
+
+      data.photo = selectedPhoto;
+
+      try {
+
+        localStorage.setItem(
+          "kalaProfile",
+          JSON.stringify(data)
+        );
+
+        showProfile();
+
+        editForm.hidden = true;
+        profile.hidden = false;
+
+        alert("Profile saved successfully!");
+
+      } catch (error) {
+
+        alert("Unable to save. Try a smaller photo.");
+
+      }
+
+    };
+
+    // ========================================
+    // CANCEL EDITING
+    // ========================================
+
+    function cancelEdit() {
+
+      editForm.hidden = true;
+      profile.hidden = false;
+
+    }
+
+    // ========================================
+    // LOGOUT
+    // ========================================
+
+    function logout() {
+
+      const confirmLogout = confirm(
+        "Are you sure you want to logout?"
+      );
+
+      if (!confirmLogout) {
+        return;
+      }
+
+      localStorage.removeItem("kalaConnectLoggedIn");
+
+      localStorage.removeItem("kalaConnectToken");
+
+      alert("You have logged out successfully!");
+
+      window.location.replace("login.html");
+
+    }
+
+    // ========================================
+    // INITIAL PROFILE LOAD
+    // ========================================
+
+    showProfile();
+
+  </script>
+
+</body>
+</html>

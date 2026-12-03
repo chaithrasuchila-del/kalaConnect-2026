@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Classes | KalaConnect</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fbf7ef;
+    color: #35152f;
+}
+
+header {
+    background: #21131f;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e5bd88;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #e5bd88;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    margin-bottom: 10px;
+    font-size: 34px;
+}
+
+.heading p {
+    color: #705d6b;
+    line-height: 1.6;
+}
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.class-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(53, 21, 47, 0.1);
+    border: 1px solid #f0e5eb;
+}
+
+.class-card h2 {
+    color: #741b43;
+    margin-bottom: 12px;
+}
+
+.class-card p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.schedule {
+    background: #fbf7ef;
+    border-left: 4px solid #e5bd88;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 6px;
+}
+
+button, .action {
+    display: inline-block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background: #741b43;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover, .action:hover {
+    background: #541332;
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.message {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.footer {
+    background: #21131f;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">🎭 KalaConnect</a>
+
+    <nav>
+        <a href="student-dashboard.html">Dashboard</a>
+        <a href="classes.html">Explore Classes</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="assignment.html">Assignments</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>My Classes</h1>
+        <p>Here are the classes you have registered for on KalaConnect.</p>
+    </section>
+
+    <section id="classGrid" class="class-grid">
+        <p>Loading your classes...</p>
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 KalaConnect | Discover Your Art. Connect Through Kala.
+</footer>
+
+<script>
+function checkLogin() {
+    const email = localStorage.getItem("kalaConnectLoggedIn");
+    const token = localStorage.getItem("kalaConnectToken");
+
+    if (!email || !token) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    return true;
+}
+
+async function loadMyClasses() {
+
+    const grid = document.getElementById("classGrid");
+    const token = localStorage.getItem("kalaConnectToken");
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/classes/my-registrations",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load your classes.");
+        }
+
+        grid.innerHTML = "";
+
+        if (!Array.isArray(data) || data.length === 0) {
+
+            grid.innerHTML = `
+                <div class="message">
+                    <h2>You haven't joined any classes yet!</h2>
+                    <p>Explore our classes and start learning something new.</p>
+                    <a href="classes.html" class="action">
+                        Explore Available Classes
+                    </a>
+                </div>
+            `;
+
+            return;
+        }
+
+        data.forEach(registration => {
+
+            const classItem = registration.class;
+
+            if (!classItem || typeof classItem !== "object") {
+                return;
+            }
+
+            const card = document.createElement("article");
+            card.className = "class-card";
+
+            const heading = document.createElement("h2");
+            heading.textContent = classItem.name || "Class";
+
+            const instructor = document.createElement("p");
+            instructor.textContent =
+                "Instructor: " + (classItem.instructorName || "Not assigned");
+
+            const description = document.createElement("p");
+            description.textContent =
+                classItem.description || "No description available.";
+
+            const schedule = document.createElement("div");
+            schedule.className = "schedule";
+
+            const date = classItem.classDate
+                ? new Date(classItem.classDate).toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC"
+                })
+                : "Not scheduled yet";
+
+            const formatTime = time => {
+                if (!time) return "Not scheduled yet";
+
+                const parts = time.split(":");
+                if (parts.length !== 2) return time;
+
+                let hours = Number(parts[0]);
+                const minutes = parts[1];
+                const period = hours >= 12 ? "PM" : "AM";
+
+                hours = hours % 12 || 12;
+
+                return `${String(hours).padStart(2, "0")}:${minutes} ${period}`;
+            };
+
+            schedule.innerHTML = `
+                <p><strong>Class Date:</strong> ${date}</p>
+                <p><strong>Start Time:</strong> ${formatTime(classItem.startTime)}</p>
+                <p><strong>End Time:</strong> ${formatTime(classItem.endTime)}</p>
+            `;
+
+            const button = document.createElement("button");
+            button.type = "button";
+
+            if (classItem.meetingLink) {
+
+                button.textContent = "Join Class";
+
+                button.addEventListener("click", () => {
+
+                    try {
+                        const url = new URL(classItem.meetingLink);
+
+                        if (url.protocol === "https:" || url.protocol === "http:") {
+                            window.open(url.href, "_blank", "noopener,noreferrer");
+                        } else {
+                            alert("Invalid meeting link.");
+                        }
+
+                    } catch {
+                        alert("Invalid meeting link.");
+                    }
+
+                });
+
+            } else {
+
+                button.textContent = "Meeting Link Not Available";
+                button.disabled = true;
+
+            }
+
+            card.append(heading, instructor, description, schedule, button);
+            grid.appendChild(card);
+
+        });
+
+        if (!grid.children.length) {
+            grid.innerHTML = `
+                <div class="message">
+                    <h2>No class details available.</h2>
+                    <p>Please explore available classes and register.</p>
+                    <a href="classes.html" class="action">Explore Classes</a>
+                </div>
+            `;
+        }
+
+    } catch (error) {
+
+        console.error("My classes error:", error);
+
+        grid.innerHTML = `
+            <div class="message">
+                Unable to load your classes. Please try again.
+            </div>
+        `;
+
+    }
+}
+
+if (checkLogin()) {
+    loadMyClasses();
+}
+</script>
+
+</body>
+</html>
