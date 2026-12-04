@@ -4,7 +4,7 @@ const SESSION_KEY = "kalaConnectLoggedIn";
 const TOKEN_KEY = "kalaConnectToken";
 const DEFAULT_PHOTO = "https://placehold.co/150x150?text=Profile";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://kalaconnect-2026.onrender.com/api";
 
 // ========================================
 // GET AND SAVE USERS
