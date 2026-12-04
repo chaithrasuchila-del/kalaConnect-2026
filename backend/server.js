@@ -22,88 +22,78 @@ app.use((req, res, next) => {
     next();
 });
 
-// Uploads folder
-const uploadPath = path.join(__dirname, "uploads");
-app.use("/uploads", express.static(uploadPath));
+// Serve uploaded files
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+// Serve frontend files
+app.use(express.static(path.join(__dirname, "../frontend")));
 
 // ========================================
-// EXISTING ROUTES
+// IMPORT ROUTES
 // ========================================
 
-// Assignment routes
 const assignmentRoutes = require("./routes/assignmentRoutes");
-app.use("/api/assignments", assignmentRoutes);
-
-// Assignment submission routes
 const submissionRoutes = require("./routes/submissionRoutes");
-app.use("/api/submissions", submissionRoutes);
-
-// Authentication routes
 const authRoutes = require("./routes/authRoutes");
-app.use("/api/auth", authRoutes);
-
-// Instructor routes
 const instructorRoutes = require("./routes/instructorRoutes");
-app.use("/api/instructors", instructorRoutes);
-
-// Class routes
 const classRoutes = require("./routes/classRoutes");
-app.use("/api/classes", classRoutes);
-
-// Attendance routes
 const attendanceRoutes = require("./routes/attendanceRoutes");
-app.use("/api/attendance", attendanceRoutes);
-
-// Notification routes
 const notificationRoutes = require("./routes/notificationRoutes");
-app.use("/api/notifications", notificationRoutes);
-
-// Event routes
 const eventRoutes = require("./routes/eventRoutes");
-app.use("/api/events", eventRoutes);
-
-// Payment routes
 const paymentRoutes = require("./routes/paymentRoutes");
-app.use("/api/payments", paymentRoutes);
-
-// Admin routes
 const adminRoutes = require("./routes/adminRoutes");
+
+// ========================================
+// API ROUTES
+// ========================================
+
+app.use("/api/assignments", assignmentRoutes);
+app.use("/api/submissions", submissionRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/instructors", instructorRoutes);
+app.use("/api/classes", classRoutes);
+app.use("/api/attendance", attendanceRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/payments", paymentRoutes);
 app.use("/api/admin", adminRoutes);
 
 // ========================================
-// TEMPORARY ADMIN TEST ROUTE
+// TEST ADMIN ROUTE
 // ========================================
 
 app.get("/api/admin/test", (req, res) => {
     res.json({
-        message: "Admin API is working!"
+        success: true,
+        message: "Admin route working successfully"
     });
 });
 
-console.log("ADMIN ROUTES LOADED SUCCESSFULLY");
-
 // ========================================
-// ROOT TEST ROUTE
+// HOME ROUTE
 // ========================================
 
 app.get("/", (req, res) => {
-    res.send("KalaConnect Backend is Running!");
+    res.sendFile(path.join(__dirname, "../frontend/index.html"));
 });
 
 // ========================================
 // MONGODB CONNECTION
 // ========================================
 
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-        console.log("MongoDB Connected Successfully");
-    })
-    .catch(error => {
-        console.error("MongoDB Error:", error.message);
-    });
+mongoose.connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 30000,
+    connectTimeoutMS: 30000
+})
+.then(() => {
+    console.log("MongoDB Connected Successfully");
+})
+.catch((error) => {
+    console.error("MongoDB Error:", error.message);
+});
 
 // ========================================
-// START SERVER
+// SERVER START
 // ========================================
 
 const PORT = process.env.PORT || 5000;
