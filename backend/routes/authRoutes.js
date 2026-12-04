@@ -217,6 +217,9 @@ router.post("/login", async (req, res) => {
             email: email.trim().toLowerCase()
         });
 
+        console.log("LOGIN EMAIL:", email.trim().toLowerCase());
+console.log("USER FOUND:", !!user);
+
         if (!user) {
             return res.status(401).json({
                 message: "Invalid email or password"
@@ -227,6 +230,9 @@ router.post("/login", async (req, res) => {
             password,
             user.password
         );
+
+        console.log("LOGIN EMAIL FOUND:", !!user);
+console.log("PASSWORD MATCH:", isMatch);
 
         if (!isMatch) {
             return res.status(401).json({
