@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,10 +34,15 @@ header h2 {
     color: #e5bd88;
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
     font-size: 14px;
 }
 
@@ -47,6 +52,8 @@ nav a:hover {
 
 .container {
     padding: 35px 6%;
+    max-width: 1500px;
+    margin: auto;
 }
 
 .welcome {
@@ -62,8 +69,13 @@ nav a:hover {
     margin-bottom: 10px;
 }
 
+.welcome p {
+    line-height: 1.7;
+}
+
 .section-title {
     margin: 25px 0 15px;
+    color: #35152f;
 }
 
 .grid {
@@ -77,6 +89,15 @@ nav a:hover {
     padding: 22px;
     border-radius: 12px;
     box-shadow: 0 3px 12px #00000012;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px #00000018;
 }
 
 .card h3 {
@@ -87,12 +108,14 @@ nav a:hover {
 .card p {
     color: #665663;
     line-height: 1.7;
+    flex-grow: 1;
 }
 
 .stat {
     font-size: 28px;
     font-weight: bold;
     color: #741b43;
+    margin-bottom: 8px;
 }
 
 .action {
@@ -104,6 +127,7 @@ nav a:hover {
     border-radius: 7px;
     text-decoration: none;
     font-size: 14px;
+    transition: background 0.2s;
 }
 
 .action:hover {
@@ -124,9 +148,16 @@ footer {
         align-items: flex-start;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 8px 10px 0 0;
+    nav {
+        gap: 12px;
+    }
+
+    .container {
+        padding: 25px 5%;
+    }
+
+    .welcome {
+        padding: 22px;
     }
 }
 </style>
@@ -136,13 +167,15 @@ footer {
 
 <header>
     <h2>🎭 KalaConnect</h2>
+
     <nav>
         <a href="index.html">Home</a>
         <a href="classes.html">Classes</a>
         <a href="attendance.html">Attendance</a>
-        <a href="assignment.html">Assignments</a>
+        <a href="student-assignments.html">Assignments</a>
+        <a href="student-assignments.html">Assignment Reviews</a>
         <a href="event-booking.html">Events</a>
-        <a href="#" onclick="logout()">Logout</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
     </nav>
 </header>
 
@@ -150,61 +183,85 @@ footer {
 
     <section class="welcome">
         <h1>Welcome, Student!</h1>
-        <p>Your creative journey starts here. Learn, create and celebrate with KalaConnect.</p>
+        <p>
+            Your creative journey starts here.
+            Learn, create and celebrate with KalaConnect.
+        </p>
     </section>
 
     <h2 class="section-title">My Learning Overview</h2>
 
     <div class="grid">
+
         <div class="card">
             <h3>My Classes</h3>
-            <div class="stat">--</div>
-            <p>Classes you have joined</p>
+            <div class="stat">📚</div>
+            <p>Explore and access the classes you have joined.</p>
             <a href="classes.html" class="action">View Classes</a>
         </div>
 
         <div class="card">
             <h3>Attendance</h3>
-            <div class="stat">--</div>
-            <p>Check your attendance record</p>
+            <div class="stat">📅</div>
+            <p>Check your attendance record and class participation.</p>
             <a href="attendance.html" class="action">View Attendance</a>
         </div>
 
         <div class="card">
-            <h3>Assignments</h3>
-            <div class="stat">--</div>
-            <p>Submit and track your assignments</p>
-            <a href="assignment.html" class="action">My Assignments</a>
+            <h3>My Assignments</h3>
+            <div class="stat">📝</div>
+            <p>View instructor assignments, submit your work and track submissions.</p>
+            <a href="student-assignments.html" class="action">
+                My Assignments
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Assignment Reviews</h3>
+            <div class="stat">⭐</div>
+            <p>View instructor ratings and written feedback on your submitted assignments.</p>
+            <a href="student-assignments.html" class="action">
+                View My Reviews
+            </a>
         </div>
 
         <div class="card">
             <h3>My Events</h3>
-            <div class="stat">--</div>
-            <p>Explore and register for events</p>
+            <div class="stat">🎭</div>
+            <p>Explore upcoming events and register for activities.</p>
             <a href="event-booking.html" class="action">Explore Events</a>
         </div>
+
     </div>
 
     <h2 class="section-title">Quick Access</h2>
 
     <div class="grid">
+
         <div class="card">
             <h3>Dance Classes</h3>
             <p>Improve your Bharatanatyam skills with our instructors.</p>
-            <a href="my-classes.html" class="action">View My Classes</a>
+            <a href="classes.html?class=Bharatanatyam" class="action">
+                View Dance Class
+            </a>
         </div>
 
         <div class="card">
             <h3>Craft Classes</h3>
             <p>Discover creativity through handmade crafts.</p>
-            <a href="my-classes.html" class="action">View My Classes</a>
+            <a href="classes.html?class=Craft" class="action">
+                View Craft Class
+            </a>
         </div>
 
         <div class="card">
             <h3>Singing Classes</h3>
             <p>Learn music and develop your singing skills.</p>
-            <a href="my-classes.html" class="action">View My Classes</a>>
+            <a href="classes.html?class=Singing" class="action">
+                View Singing Class
+            </a>
         </div>
+
     </div>
 
 </div>
@@ -220,14 +277,17 @@ function checkLogin() {
 
     if (!email || !token) {
         alert("Please login first.");
-        window.location.href = "login.html";
+        window.location.replace("login.html");
+        return false;
     }
+
+    return true;
 }
 
 function logout() {
     localStorage.removeItem("kalaConnectLoggedIn");
     localStorage.removeItem("kalaConnectToken");
-    window.location.href = "login.html";
+    window.location.replace("login.html");
 }
 
 checkLogin();
@@ -235,3 +295,4 @@ checkLogin();
 
 </body>
 </html>
+```
