@@ -1734,10 +1734,20 @@
         // ========================================
         // INITIAL NOTIFICATION LOAD
         // ========================================
+const email = localStorage.getItem("kalaConnectLoggedIn");
 
-        loadNotifications(false);
+const users = JSON.parse(
+    localStorage.getItem("kalaConnectUsers") || "[]"
+);
 
-        
+const user = users.find(item => item.email === email);
+
+if (user && user.role?.toLowerCase() === "student") {
+
+    loadNotifications(false);
+
+}
+
 setInterval(function() {
 
     const email = localStorage.getItem("kalaConnectLoggedIn");
