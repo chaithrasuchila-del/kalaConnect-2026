@@ -618,7 +618,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:5000/api/instructors"
+                    "https://kalaconnect-2026-2.onrender.com/api/instructors"
                 );
 
                 if (!response.ok) {
@@ -719,7 +719,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:5000/api/payments/my-payments",
+                    "https://kalaconnect-2026-2.onrender.com/api/payments/my-payments",
                     {
                         headers: {
                             Authorization: "Bearer " + token
@@ -969,7 +969,7 @@
             try {
 
                 const response = await fetch(
-                    `http://localhost:5000/api/payments/submit/${classId}`,
+                    `https://kalaconnect-2026-2.onrender.com/api/payments/submit/${classId}`,
                     {
                         method: "POST",
 
@@ -1017,6 +1017,7 @@
             }
 
         }
+    
 
         // ========================================
         // CREATE WHATSAPP BUTTON
@@ -1138,7 +1139,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:5000/api/classes"
+                    "https://kalaconnect-2026-2.onrender.com/api/classes"
                 );
 
                 if (!response.ok) {
@@ -1398,7 +1399,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:5000/api/classes/my-registrations",
+                    "https://kalaconnect-2026-2.onrender.com/api/classes/my-registrations",
                     {
                         headers: {
                             Authorization: "Bearer " + token
@@ -1469,7 +1470,7 @@
             try {
 
                 const response = await fetch(
-                    "http://localhost:5000/api/notifications/my-notifications",
+                    "https://kalaconnect-2026-2.onrender.com/api/notifications/my-notifications",
                     {
                         headers: {
                             Authorization: "Bearer " + token
@@ -1610,7 +1611,7 @@
             try {
 
                 const response = await fetch(
-                    `http://localhost:5000/api/notifications/read/${notificationId}`,
+                    `https://kalaconnect-2026-2.onrender.com/api/notifications/read/${notificationId}`,
                     {
                         method: "PUT",
                         headers: {
@@ -1834,7 +1835,7 @@
                 try {
 
                     const response = await fetch(
-                        `http://localhost:5000/api/classes/register/${classId}`,
+                        `https://kalaconnect-2026-2.onrender.com/api/classes/register/${classId}`,
                         {
                             method: "POST",
 
