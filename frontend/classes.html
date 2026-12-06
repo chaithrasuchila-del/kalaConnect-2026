@@ -1737,11 +1737,23 @@
 
         loadNotifications(false);
 
-        setInterval(function() {
+        
+setInterval(function() {
 
-            loadNotifications(true);
+    const email = localStorage.getItem("kalaConnectLoggedIn");
 
-        }, 5000);
+    const users = JSON.parse(
+        localStorage.getItem("kalaConnectUsers") || "[]"
+    );
+
+    const user = users.find(item => item.email === email);
+
+    if (user && user.role?.toLowerCase() === "student") {
+        loadNotifications(true);
+    }
+
+}, 5000);
+
 
         // ========================================
         // STUDENT JOIN OR OPEN CLASS BUTTON
@@ -1931,25 +1943,47 @@
         // INITIAL PAGE LOAD
         // ========================================
 
-        async function initializeClassesPage() {
+        
+async function initializeClassesPage() {
 
-            selectedClassName = getSelectedClassName();
+    selectedClassName = getSelectedClassName();
 
-            await loadInstructorContacts();
+    await loadInstructorContacts();
 
-            // LOAD REGISTRATIONS FIRST
+    // GET LOGGED-IN USER ROLE
+    const email = localStorage.getItem("kalaConnectLoggedIn");
 
-            await showJoinedClasses();
+    const users = JSON.parse(
+        localStorage.getItem("kalaConnectUsers") || "[]"
+    );
 
-            // LOAD PAYMENT HISTORY
+    const user = users.find(item => item.email === email);
 
-            await loadStudentPayments();
+    const role = user?.role?.toLowerCase() || "";
 
-            // DISPLAY CLASSES AND PAYMENT SECTIONS
+    // LOAD STUDENT FEATURES ONLY FOR STUDENTS
+    if (role === "student") {
 
-            await loadClasses();
+        await showJoinedClasses();
 
-        }
+        await loadStudentPayments();
+
+    } else {
+
+        document.getElementById("joinedClasses").textContent =
+            "Joined classes are available in the student dashboard.";
+
+    }
+
+    // LOAD CLASSES FOR ALL USERS
+    await loadClasses();
+
+    // LOAD NOTIFICATIONS ONLY FOR STUDENTS
+    if (role === "student") {
+        await loadNotifications();
+    }
+
+}
 
         initializeClassesPage();
 
