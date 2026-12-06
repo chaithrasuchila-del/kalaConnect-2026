@@ -278,7 +278,7 @@
 
         try {
 
-            const response = await fetch(API);
+            const response = await fetch(API_URL);
 
             const events = await response.json();
 
@@ -363,7 +363,7 @@
         try {
 
             const response = await fetch(
-                `${API}/book/${eventId}`,
+               `${API_URL}/book/${eventId}`,
                 {
                     method: "POST",
                     headers: {
@@ -415,7 +415,7 @@
         try {
 
             const response = await fetch(
-                `${API}/my-bookings`,
+                `${API_URL}/my-bookings`,
                 {
                     headers: {
                         Authorization: "Bearer " + token
