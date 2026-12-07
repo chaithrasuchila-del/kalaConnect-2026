@@ -164,7 +164,7 @@
 </div>
 
 <script>
- const API_URL = "https://kalaconnect-2026-2.onrender.com/api";
+ const API = "https://kalaconnect-2026-2.onrender.com/api";
 const token = localStorage.getItem("kalaConnectToken");
 const loggedInEmail = localStorage.getItem("kalaConnectLoggedIn");
 
@@ -210,9 +210,9 @@ async function loadSubmissions() {
             const className = item.assignment?.className || "Not available";
             const fileName = item.originalFileName || "Submitted file";
 
-            const fileUrl = item.fileUrl
-                ? "http://localhost:5000" + item.fileUrl
-                : "#";
+const fileUrl = item.fileUrl
+    ? "https://kalaconnect-2026-2.onrender.com" + item.fileUrl
+    : "#";
 
             const reviewed = item.status === "Reviewed";
 
