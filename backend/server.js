@@ -24,8 +24,7 @@ app.use((req, res, next) => {
 // Serve uploaded files
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// Serve frontend files
-app.use(express.static(path.join(__dirname, "../frontend")));
+
 
 // ========================================
 // IMPORT ROUTES
