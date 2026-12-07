@@ -21,11 +21,12 @@ app.use((req, res, next) => {
     next();
 });
 
+
 // Serve uploaded files
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-//Server uploaded files
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// Serve frontend images and website files
+app.use(express.static(path.join(__dirname, "../frontend")));
 // ========================================
 // IMPORT ROUTES
 // ========================================
