@@ -24,8 +24,8 @@ app.use((req, res, next) => {
 // Serve uploaded files
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-
-
+//Server uploaded files
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 // ========================================
 // IMPORT ROUTES
 // ========================================
